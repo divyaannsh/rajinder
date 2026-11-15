@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Design tokens. Navy from the logo, brand blue from the chiller cabinets, ice for light grounds. */
+@theme {
+  --color-ink: #07112b;
+  --color-navy: #0c1d4a;
+  --color-navy-2: #132a63;
+  --color-brand: #1f4fd8;
+  --color-brand-600: #1840b3;
+  --color-sky: #38bdf8;
+  --color-ice: #eef3fb;
+  --color-ice-2: #e2eaf7;
+  --color-steel: #5a6478;
+  --color-line: #dde4ef;
+  --color-amber: #f59e0b;
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+@utility container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+@utility section-y {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / .05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / .05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Base rules sit in Tailwind's base layer so utility classes (e.g. a concept's own font) can override them. */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  /* Design concepts set their own typeface on the page wrapper; headings follow it. */
+  .concept :where(h1, h2, h3, h4) { font-family: inherit; }
+}
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+
+/* A value only the company can supply. */
+.fill-in {
+  display: inline-block; padding: 1px 8px; border: 1px dashed #b7791f; border-radius: 6px;
+  background: #fff4cc; color: #7a4b00; font-size: .85em; font-weight: 600;
+}
+
+/* High-contrast mode (accessibility bar) */
+html.hc body { background: #000 !important; }
+html.hc body *:not(img):not(svg):not(path):not(iframe) {
+  background-color: #000 !important; background-image: none !important;
+  color: #fff !important; border-color: #fff !important; box-shadow: none !important; text-shadow: none !important;
+}
+html.hc a, html.hc a * { color: #ff0 !important; }
+html.hc .fill-in { background: #ff0 !important; color: #000 !important; }
+html.hc .keep-white { background-color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

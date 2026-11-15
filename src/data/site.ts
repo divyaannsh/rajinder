@@ -1,0 +1,353 @@
+// All site copy in one place. Text comes from the company's existing website;
+// values only Rajindra can supply are marked with `fillIn` and render as a yellow tag.
+
+export const company = {
+  name: "Rajindra Air Conditioner",
+  shortName: "Rajindra",
+  legalName: "Rajindra Air Conditioner (Rajindra Chiller)",
+  tagline: "Pure cooling solutions",
+  phoneDisplay: "+91-92666 63822",
+  phoneTel: "+919266663822",
+  email: "info@rajindrachiller.co.in",
+  whatsapp: "https://wa.me/919266663822?text=Hi%2C%20I%20am%20interested%20in%20your%20chillers.",
+  hours: "Mon – Sat, 10:00 – 18:30",
+  office: "F-45, Jor Bagh Rd, Block G, BK Dutt Colony, New Delhi, Delhi 110003",
+  factory:
+    "Plot no 487, near Garg glass and plywood, Udyog Kendra 2, UPSIDC Site A, Ecotech III, Greater Noida, Habibpur, Uttar Pradesh 201306",
+  // The full street address makes Google pick a "Plot No.487" in West Delhi; the estate name pins the factory.
+  factoryMapQuery: "Udyog Kendra 2, Ecotech III, Greater Noida, Uttar Pradesh 201306",
+  founded: "© 2025 Rajindra Chiller",
+  lastUpdated: "14 November 2026",
+};
+
+export const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(company.factoryMapQuery)}&output=embed`;
+export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.factoryMapQuery)}`;
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about/", label: "About" },
+  { href: "/products/", label: "Products", children: true },
+  { href: "/services/", label: "Services" },
+  { href: "/government/", label: "Government & PSU" },
+  { href: "/contact/", label: "Contact" },
+] as const;
+
+export type Product = {
+  slug: string;
+  name: string;
+  short: string;
+  description: string[];
+  image: string;
+  application: string;
+  type: string;
+  uses: string[];
+};
+
+export const products: Product[] = [
+  {
+    slug: "industrial-water-chiller",
+    name: "Industrial water chiller",
+    short:
+      "Engineered for high efficiency, durability and uninterrupted industrial operations.",
+    description: [
+      "We manufacture industrial water chillers engineered for high efficiency, durability, and uninterrupted industrial operations.",
+      "Our chillers provide accurate temperature control for manufacturing units, pharmaceutical plants, plastic industries, and process cooling applications.",
+      "Designed with premium-grade components, our systems ensure long life and consistent cooling performance.",
+    ],
+    image: "/images/chiller-industrial.webp",
+    application: "Process & machine cooling",
+    type: "Air-cooled / water-cooled",
+    uses: ["Manufacturing units", "Pharmaceutical plants", "Plastic industry", "Process cooling"],
+  },
+  {
+    slug: "inverter-water-chillers",
+    name: "Inverter water chillers",
+    short:
+      "Inverter-driven compressors match cooling capacity to the load for lower power use.",
+    description: [
+      "Rajindra Airconditioners offers advanced inverter chillers designed for energy-efficient and precise industrial cooling.",
+      "Equipped with inverter-driven compressors, these chillers automatically adjust cooling capacity based on load demand, ensuring lower power consumption.",
+    ],
+    image: "/images/chiller-air-water-cooled.webp",
+    application: "Variable-load process cooling",
+    type: "Inverter compressor",
+    uses: ["Variable process loads", "Precision cooling", "Energy-conscious plants"],
+  },
+  {
+    slug: "industrial-air-cooled-chiller",
+    name: "Industrial air-cooled chiller",
+    short: "Rejects heat to ambient air, so no cooling tower is needed and water use drops.",
+    description: [
+      "Rajindra Airconditioners manufactures industrial air-cooled chillers designed for reliable and energy-efficient cooling in industrial and process applications.",
+      "These chillers use ambient air for heat rejection, eliminating the need for cooling towers and reducing water usage.",
+    ],
+    image: "/images/chiller-air-cooled.webp",
+    application: "Industrial & process applications",
+    type: "Air-cooled",
+    uses: ["Sites without a cooling tower", "Water-scarce locations", "Indoor & outdoor installation"],
+  },
+];
+
+export const solutions = [
+  { icon: "Droplets", title: "Industrial water chiller manufacturing", text: "High-performance industrial water chillers designed for process cooling, machine cooling, and continuous industrial operations." },
+  { icon: "Fan", title: "Air-cooled & water-cooled chillers", text: "Energy-efficient air-cooled and water-cooled chiller systems for factories, production units, and industrial environments." },
+  { icon: "Truck", title: "Portable process cooling chillers", text: "Compact and movable chillers ideal for plastic machines, CNC machines, printing units, and industrial equipment." },
+  { icon: "Building2", title: "Industrial air conditioning systems", text: "Heavy-duty industrial air conditioning systems for factories, warehouses, and large production halls." },
+  { icon: "SlidersHorizontal", title: "Customized cooling solutions", text: "Tailor-made cooling systems designed as per capacity requirements and specific industrial applications." },
+  { icon: "ShieldCheck", title: "Certified manufacturing & compliance", text: "CE, UKCA & ISO certified MSME manufacturer delivering globally compliant and trusted cooling solutions." },
+] as const;
+
+export const industries = [
+  { icon: "Container", title: "Plastic industry", text: "Process and portable chillers for plastic machines." },
+  { icon: "Pill", title: "Pharmaceutical plants", text: "Accurate temperature control for pharmaceutical process cooling." },
+  { icon: "Cog", title: "CNC machine shops", text: "Compact, movable chillers for CNC machines." },
+  { icon: "Printer", title: "Printing units", text: "Process cooling for printing units and industrial equipment." },
+  { icon: "Factory", title: "Manufacturing units", text: "Air-cooled and water-cooled chillers for production units." },
+  { icon: "Warehouse", title: "Warehouses & halls", text: "Heavy-duty industrial AC for warehouses and large production halls." },
+] as const;
+
+export const reasons = [
+  { icon: "Factory", title: "In-house manufacturing expertise", text: "All cooling systems are manufactured with in-house engineering expertise, ensuring complete control over design, quality, and performance." },
+  { icon: "Snowflake", title: "Brand-new & quality-built products", text: "We deal only in new air conditioners and industrial water chillers, manufactured using high-grade components and tested for long-term reliability." },
+  { icon: "SlidersHorizontal", title: "Customized cooling solutions", text: "Every application is different. We design and manufacture cooling systems tailored to specific capacity, usage, and industrial requirements." },
+  { icon: "Gauge", title: "Performance & reliability focus", text: "Our systems deliver consistent cooling performance, durability, and stable operation even in demanding industrial environments." },
+  { icon: "Award", title: "Trusted manufacturing brand", text: "With a strong commitment to quality and engineering excellence, Rajindra is steadily growing as a trusted name in industrial and commercial cooling." },
+  { icon: "BadgeIndianRupee", title: "Factory-direct pricing", text: "As a manufacturer, Rajindra offers factory-direct pricing, ensuring competitive costs without compromising on quality." },
+] as const;
+
+export const steps = [
+  { title: "Requirement understanding", text: "We start from the exact cooling requirement of your application." },
+  { title: "Custom design & engineering", text: "Our engineering team designs a solution for performance and efficiency." },
+  { title: "In-house manufacturing", text: "Built in our Greater Noida factory with premium-grade components." },
+  { title: "Quality testing & delivery", text: "Every unit is tested for efficiency, durability and reliability before delivery." },
+] as const;
+
+export const afterSales = [
+  { icon: "Wrench", title: "Installation", text: "Setting up and commissioning the system at your site." },
+  { icon: "CalendarCheck", title: "Maintenance", text: "Scheduled servicing to keep cooling performance steady." },
+  { icon: "Settings", title: "Repairs", text: "Diagnosis and repair when a unit stops cooling as it should." },
+  { icon: "RefreshCw", title: "Replacements", text: "Replacing worn parts or older units with new ones." },
+  { icon: "Wind", title: "Dust cleaning", text: "Cleaning condenser coils and filters so the unit runs efficiently." },
+  { icon: "PhoneCall", title: "Emergency support", text: "24-hour number for breakdowns: +91-92666 63822." },
+] as const;
+
+export const certifications = [
+  { src: "/images/cert-iso.png", name: "ISO 9001:2015" },
+  { src: "/images/cert-ce.png", name: "CE" },
+  { src: "/images/cert-msme.png", name: "Udyog Aadhar MSME" },
+  { src: "/images/cert-qro.png", name: "QRO" },
+  { src: "/images/cert-qro-seal.png", name: "QRO Certification" },
+  { src: "/images/cert-ukaf.png", name: "UKAF CB-004" },
+] as const;
+
+export const faqs = [
+  { q: "Do you manufacture new cooling systems?", a: "Yes, Rajindra Air Conditioner specialises in the manufacturing of brand-new industrial water chillers and air conditioning systems for commercial and industrial use." },
+  { q: "Do you provide customized chiller and AC solutions?", a: "Yes, we design and manufacture customized cooling systems based on required capacity, application, and operating conditions." },
+  { q: "What types of chillers do you manufacture?", a: "We manufacture industrial water chillers, including air-cooled and water-cooled chillers, suitable for various industrial applications." },
+  { q: "Are your products brand new?", a: "Yes, all our air conditioners and chillers are 100% new, factory-manufactured units, built using quality components and tested before delivery." },
+  { q: "Do you offer warranty on your products?", a: "Yes, our products come with assured quality and manufacturer warranty, ensuring reliability and customer confidence." },
+] as const;
+
+export const stats = [
+  { value: 850, suffix: "+", label: "Projects completed" },
+  { value: 99, suffix: "%", label: "Customer satisfaction" },
+] as const;
+
+// Values only the company can supply. `fillIn: true` renders a yellow "to be filled" tag.
+export const procurement: { label: string; value: string; fillIn?: boolean }[] = [
+  { label: "Name of firm", value: company.legalName },
+  { label: "Nature of business", value: "Manufacturer & supplier — industrial water chillers and air conditioning systems" },
+  { label: "Factory address", value: company.factory },
+  { label: "Office address", value: company.office },
+  { label: "Udyam (MSME) registration no.", value: "Add Udyam no.", fillIn: true },
+  { label: "GSTIN", value: "Add GSTIN", fillIn: true },
+  { label: "GeM seller ID", value: "Add GeM seller ID, or remove this row", fillIn: true },
+  { label: "ISO 9001:2015 certificate no.", value: "Add certificate no. & validity", fillIn: true },
+  { label: "Contact for tenders & RFQs", value: `${company.phoneDisplay} · ${company.email}` },
+];
+
+export const documents = [
+  "Company profile",
+  "ISO 9001:2015 certificate",
+  "CE certificate",
+  "Udyam (MSME) certificate",
+  "GST registration certificate",
+  "Product catalogue & technical data",
+] as const;
+
+export const welcome = [
+  "Rajindra Air Conditioner is a trusted manufacturer and supplier of new air conditioning systems and industrial water chillers, based in Greater Noida, Uttar Pradesh.",
+  "We specialise in designing, manufacturing, and delivering high-performance cooling solutions for commercial and industrial applications.",
+  "With a strong focus on quality engineering, reliability, and innovation, we provide cooling systems that meet modern industry demands and long-term operational efficiency.",
+];
+
+export const founder = {
+  name: "Manoj Gupta",
+  role: "Director, Founder & CEO",
+  photo: "/images/founder.jpg",
+  quote:
+    "Manoj Gupta, Director, Founder & CEO of Rajindra Air Conditioner, leads the company with a strong focus on manufacturing excellence, quality-driven cooling solutions, and long-term business growth.",
+};
+
+// Government, defence and research organisations Rajindra has supplied to (as stated by the company).
+// Names only — official logos and the State Emblem are not used without written permission.
+// Keep the supply orders on file; a tender evaluator may ask for them.
+export const govClients = [
+  { icon: "Atom", abbr: "BARC", name: "Bhabha Atomic Research Centre", parent: "Department of Atomic Energy" },
+  { icon: "Rocket", abbr: "DRDO", name: "Defence Research & Development Organisation", parent: "Ministry of Defence" },
+  { icon: "Plane", abbr: "IAF", name: "Indian Air Force", parent: "Ministry of Defence" },
+  { icon: "GraduationCap", abbr: "IITs", name: "Indian Institutes of Technology", parent: "Ministry of Education" },
+  { icon: "FlaskConical", abbr: "R&D", name: "Government research & development laboratories", parent: "Central research establishments" },
+  { icon: "Landmark", abbr: "MHA", name: "Ministry of Home Affairs", parent: "Government of India" },
+] as const;
+
+/* ───────── From the company brochure and company profile (PDFs supplied by Rajindra) ───────── */
+
+export const heritage = { since: 1997, clients: "1500", stability: "±1 °C" };
+
+export type Sector = "academic" | "national" | "psu" | "pharma" | "industry";
+export const sectors: { key: Sector; label: string }[] = [
+  { key: "academic", label: "IITs & universities" },
+  { key: "national", label: "National labs & institutes" },
+  { key: "psu", label: "PSU energy & steel" },
+  { key: "pharma", label: "Pharma R&D" },
+  { key: "industry", label: "Industry" },
+];
+
+// Reference installations from the company profile. Organisation, place and instrument only:
+// the contact persons and phone numbers in that document are private and are not published.
+export const installs: { org: string; place: string; use: string; sector: Sector }[] = [
+  { org: "IIT Delhi, Dept. of Physics", place: "New Delhi", use: "XRD (PANalytical)", sector: "academic" },
+  { org: "IIT Delhi, NRF", place: "New Delhi", use: "RTA system", sector: "academic" },
+  { org: "IIT Delhi, NRF", place: "New Delhi", use: "ALD system", sector: "academic" },
+  { org: "IIT Delhi, NRF", place: "New Delhi", use: "Furnace", sector: "academic" },
+  { org: "IIT Delhi, NRF", place: "New Delhi", use: "Diffusion pump", sector: "academic" },
+  { org: "IIT Delhi, NRF", place: "New Delhi", use: "XRD (Rigaku)", sector: "academic" },
+  { org: "IIT Delhi, Textile", place: "New Delhi", use: "XRD (PANalytical)", sector: "academic" },
+  { org: "IIT Delhi, Textile", place: "New Delhi", use: "XRD (Anton Paar)", sector: "academic" },
+  { org: "IIT Delhi, Physics", place: "New Delhi", use: "PPMS (Quantum Design)", sector: "academic" },
+  { org: "IIT Delhi, Mechanical Engg.", place: "New Delhi", use: "Laboratory cooling", sector: "academic" },
+  { org: "IIT Delhi, Mechanical Engg.", place: "New Delhi", use: "Biomedical equipment", sector: "academic" },
+  { org: "IIT Kanpur, Centre for Nanoscience", place: "Kanpur", use: "XRD (PANalytical)", sector: "academic" },
+  { org: "IIT (BHU), SMST", place: "Varanasi", use: "PPMS (Quantum Design)", sector: "academic" },
+  { org: "IIT (BHU), SMST", place: "Varanasi", use: "18 kW X-ray generator (Rigaku)", sector: "academic" },
+  { org: "IIT Roorkee", place: "Roorkee", use: "SQUID / PPMS (Quantum Design)", sector: "academic" },
+  { org: "IIT Roorkee", place: "Roorkee", use: "9 kW XRD (Rigaku)", sector: "academic" },
+  { org: "Thapar Institute of Engineering & Technology", place: "Patiala", use: "3 kW X-ray generator (PANalytical)", sector: "academic" },
+  { org: "Thapar Institute of Engineering & Technology", place: "Patiala", use: "Magnet (GMW)", sector: "academic" },
+  { org: "University of Jammu", place: "Jammu", use: "2 kW X-ray generator (Rigaku)", sector: "academic" },
+  { org: "Shiv Nadar University", place: "Dadri", use: "PLD system", sector: "academic" },
+  { org: "Shiv Nadar University", place: "Dadri", use: "Sputtering system", sector: "academic" },
+  { org: "Shiv Nadar University", place: "Dadri", use: "Laser", sector: "academic" },
+  { org: "Shiv Nadar University", place: "Dadri", use: "PPMS (Quantum Design)", sector: "academic" },
+  { org: "National Physical Laboratory (NPL)", place: "New Delhi", use: "XRD (PANalytical)", sector: "national" },
+  { org: "National Physical Laboratory (NPL)", place: "New Delhi", use: "XRF (Rigaku)", sector: "national" },
+  { org: "CSIR-IMTECH", place: "Chandigarh", use: "18 kW X-ray (Rigaku)", sector: "national" },
+  { org: "AIIMS", place: "New Delhi", use: "18 kW X-ray (Rigaku)", sector: "national" },
+  { org: "CBRI Roorkee", place: "Roorkee", use: "3 kW X-ray generator (Rigaku)", sector: "national" },
+  { org: "National Institute of Immunology", place: "New Delhi", use: "18 kW X-ray generator (Rigaku)", sector: "national" },
+  { org: "Geological Survey of India", place: "Jaipur", use: "X-ray spectrometer", sector: "national" },
+  { org: "Geological Survey of India", place: "Lucknow", use: "4 kW XRF (PANalytical)", sector: "national" },
+  { org: "Indian Oil Corporation R&D", place: "Faridabad", use: "Mass spectrometer (Waters)", sector: "psu" },
+  { org: "Indian Oil Corporation R&D", place: "Faridabad", use: "XRD (PANalytical)", sector: "psu" },
+  { org: "SAIL Durgapur", place: "Durgapur", use: "4 kW XRF (Thermo Fisher)", sector: "psu" },
+  { org: "SAIL Durgapur", place: "Durgapur", use: "4 kW XRF (Thermo Fisher)", sector: "psu" },
+  { org: "SAIL Bhilai", place: "Bhilai", use: "4 kW XRF (Thermo Fisher)", sector: "psu" },
+  { org: "SAIL Bhilai", place: "Bhilai", use: "4 kW XRF (Thermo Fisher)", sector: "psu" },
+  { org: "Sun Pharmaceutical Industries, R&D Centre", place: "Gurugram", use: "XRD (PANalytical)", sector: "pharma" },
+  { org: "Jubilant Generics", place: "Noida", use: "Process chiller", sector: "pharma" },
+  { org: "Jubilant Generics", place: "Noida", use: "3 kW XRD (PANalytical)", sector: "pharma" },
+  { org: "Gold Plus Glass Industry", place: "Roorkee", use: "XRF (Bruker)", sector: "industry" },
+  { org: "Johnson Matthey India", place: "Kanpur", use: "3 kW XRF generator (Philips)", sector: "industry" },
+  { org: "Johnson Matthey India", place: "Manesar", use: "4 kW XRF generator (PANalytical)", sector: "industry" },
+  { org: "Ambuja Cements", place: "Rajasthan", use: "3 kW XRD generator (Philips)", sector: "industry" },
+  { org: "Mitsui Kinzoku Components", place: "Sanand", use: "XRF (Rigaku)", sector: "industry" },
+  { org: "Zavenir Daubert India", place: "Delhi–Jaipur Highway", use: "Paper roller cooling", sector: "industry" },
+  { org: "Precision Pipes & Profiles", place: "New Delhi", use: "PVC injection", sector: "industry" },
+  { org: "ArcelorMittal Nippon Steel India", place: "Surat", use: "XRF (Thermo Fisher)", sector: "industry" },
+  { org: "Maruti Suzuki India", place: "Gurugram", use: "Xenon weatherometer (Suga)", sector: "industry" },
+  { org: "Nuvoco Vistas Corp.", place: "—", use: "4 kW XRF generator (PANalytical)", sector: "industry" },
+  { org: "JSPL", place: "Angul", use: "4 kW XRF generator (PANalytical)", sector: "industry" },
+];
+
+// Technical specifications, as printed in the brochure. Odd values are flagged for the company to confirm.
+export const models = [
+  { name: "1.0-T", capacityW: 3500, flow: "3.5", pump: "Gun metal", tank: "25 L", size: "26 × 24 × 30", weight: 50, supply: "230 V, 50/60 Hz" },
+  { name: "2.0-T", capacityW: 7034, flow: "6", pump: "Gun metal / SS", tank: "35 L", size: "30 × 36 × 40", weight: 100, supply: "440 V, 50/60 Hz" },
+  { name: "3.0-T", capacityW: 10551, flow: "8", pump: "Gun metal / SS", tank: "50 L", size: "87 × 81 × 84", weight: 150, supply: "440 V, 50/60 Hz" },
+  { name: "RAC 5.0-T", capacityW: 16000, flow: "76", pump: "Centrifugal", tank: "40 L", size: "90 × 90 × 125", weight: 350, supply: "440 V, 50/60 Hz" },
+  { name: "10.0-T", capacityW: 35169, flow: "30", pump: "Gun metal / SS", tank: "100 L", size: "—", weight: 450, supply: "440 V, 50/60 Hz" },
+] as const;
+
+export const labReasons = [
+  { title: "High energy efficiency", text: "Hot gas bypass returns hot, uncondensed refrigerant through the condenser coil, so the compressor is not cycled on and off." },
+  { title: "Accurate temperature", text: "PID control — proportional, integral and derivative — holds the set point precisely." },
+  { title: "High quality components", text: "Every part passes strict quality control tests, for a long life even in 24/7 use." },
+  { title: "Operating cost reduction", text: "Recirculating chillers save a large amount of tap water, significantly reducing laboratory costs." },
+  { title: "High performance", text: "Quiet operation and low water consumption, with rapid and powerful cooling." },
+] as const;
+
+export const labApplications = ["XRD", "XRF", "ICP-MS", "ICP-OES", "AAS-GF", "Electron microscopy", "Laser", "Sputtering", "Magnet", "Rotary evaporation", "Distillation", "Injection moulding", "Packaging"] as const;
+
+export const specialities = ["Close loop chiller", "Screw chiller, air-cooled", "Central plant", "Package unit", "Ductable unit", "Split unit", "Panel air conditioner", "Chiller accessories"] as const;
+
+// Approximate city coordinates (lat, lon) for the installation map. No national boundary is drawn.
+export const works = { name: "Greater Noida works", lat: 28.47, lon: 77.5 };
+export const cityCoords: Record<string, [number, number]> = {
+  "New Delhi": [28.61, 77.21], Noida: [28.54, 77.39], Gurugram: [28.46, 77.03], Faridabad: [28.41, 77.32],
+  Manesar: [28.36, 76.94], Dadri: [28.55, 77.55], Roorkee: [29.87, 77.89], Patiala: [30.34, 76.39],
+  Chandigarh: [30.73, 76.78], Jammu: [32.73, 74.86], Jaipur: [26.91, 75.79], Kanpur: [26.45, 80.33],
+  Lucknow: [26.85, 80.95], Varanasi: [25.32, 82.97], Durgapur: [23.52, 87.31], Bhilai: [21.21, 81.38],
+  Angul: [20.84, 85.1], Sanand: [22.99, 72.38], Surat: [21.17, 72.83],
+};
+
+// Spec sheets and brochure offered for download (files in /public/downloads).
+export const downloads = [
+  { file: "/downloads/rajindra-brochure.pdf", title: "Company brochure", note: "4 pages · PDF" },
+  { file: "/downloads/rajindra-spec-sheets.pdf", title: "All models — spec sheets", note: "5 pages · PDF" },
+] as const;
+export const specSheet = (model: string) => `/downloads/spec-${model.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/-+$/, "")}.pdf`;
+
+/* ───────── Demo content: set to false before launch ─────────
+   true  → sample testimonials and unconfirmed client names are shown (marked "Sample"/"To confirm")
+   false → only confirmed content renders */
+export const SHOW_SAMPLE_CONTENT = true;
+
+export type ClientLogo = { file: string; name: string; group: "research" | "academic" | "psu" | "industry" };
+// Logos as printed in the company brochure ("Our Valuable Clients"). Permission needed before launch.
+export const clientLogos: ClientLogo[] = [
+  { file: "drdo", name: "DRDO", group: "research" },
+  { file: "npl", name: "National Physical Laboratory", group: "research" },
+  { file: "aiims", name: "AIIMS", group: "research" },
+  { file: "gsi", name: "Geological Survey of India", group: "research" },
+  { file: "indianoil-rd", name: "Indian Oil R&D", group: "psu" },
+  { file: "bpcl", name: "Bharat Petroleum", group: "psu" },
+  { file: "iit-delhi", name: "IIT Delhi", group: "academic" },
+  { file: "iiser", name: "IISER Mohali", group: "academic" },
+  { file: "du", name: "University of Delhi", group: "academic" },
+  { file: "jnu", name: "JNU", group: "academic" },
+  { file: "bhu", name: "Banaras Hindu University", group: "academic" },
+  { file: "sun-pharma", name: "Sun Pharma", group: "industry" },
+  { file: "torrent", name: "Torrent Pharma", group: "industry" },
+  { file: "mankind", name: "Mankind Pharma", group: "industry" },
+  { file: "amneal", name: "Amneal", group: "industry" },
+  { file: "havells", name: "Havells", group: "industry" },
+  { file: "hindustan-zinc", name: "Hindustan Zinc", group: "industry" },
+  { file: "johnson-matthey", name: "Johnson Matthey", group: "industry" },
+  { file: "mitsui-kinzoku", name: "Mitsui Kinzoku", group: "industry" },
+  { file: "continental", name: "Continental ContiTech", group: "industry" },
+  { file: "idemia", name: "IDEMIA", group: "industry" },
+];
+
+// Named by the company but not in the brochure or reference list: shown as text only, marked "To confirm".
+export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry of Defence", "Ministry of Home Affairs"] as const;
+
+// SAMPLE reviews for the demo only. Not real quotes: replace with real reviews (with permission) before launch.
+export const sampleTestimonials = [
+  { quote: "Our X-ray generator runs long sessions every day. Since the chiller went in, the water temperature has stayed steady and we have not lost a measurement to cooling.", role: "Lab manager", org: "X-ray diffraction facility, central research institute" },
+  { quote: "They sized the unit to our instrument's heat load, installed it themselves and walked our staff through the controls. Simple to run.", role: "Faculty in-charge", org: "Physics department, technical institute" },
+  { quote: "When a pump gave trouble, their engineer was on site the next day. That response matters more to us than the price.", role: "Maintenance head", org: "Steel plant laboratory" },
+  { quote: "We replaced tap-water cooling with their recirculating chiller. Water use dropped and the instrument is more stable.", role: "Senior scientist", org: "Pharmaceutical R&D centre" },
+  { quote: "The documentation was complete for our purchase file — test report, warranty and specifications — which made approval quick.", role: "Purchase officer", org: "Government research laboratory" },
+  { quote: "Built to our capacity, delivered on time, and it has run through two summers without a breakdown.", role: "Plant engineer", org: "Injection moulding unit" },
+] as const;
