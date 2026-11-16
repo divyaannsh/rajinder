@@ -10,7 +10,7 @@ import { installs, models, specSheet } from "@/data/site";
    load with a 20 % margin and shows where Rajindra chillers already cool that instrument. */
 
 const MARGIN = 1.2;
-const INK = "#0a1a3f", CYAN = "#00a6d6";
+const INK = "#0a2540", CYAN = "#678fd5"; // secondary blue reads on the dark result panel
 const WA = "919266663822";
 
 const INSTRUMENTS = [
@@ -41,17 +41,17 @@ export default function ChillerSelector() {
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(`Hi, I need a chiller quotation. ${summary}`)}`;
   const quote = `/contact/?type=quote&note=${encodeURIComponent(summary)}`;
 
-  const label = `text-[12px] uppercase tracking-[.16em] text-[#5b6780] font-[family-name:var(--font-mono-c)]`;
+  const label = `text-[12px] uppercase tracking-[.16em] text-[#56636f] font-mono`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
       {/* inputs */}
-      <div className="rounded-2xl border border-[#d9e1ee] bg-white p-6 md:p-8">
+      <div className="rounded-2xl border border-[#dfe5ee] bg-white p-6 md:p-8">
         <p className={label}>1 · Instrument</p>
         <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Instrument">
           {INSTRUMENTS.map((i) => (
             <button key={i.key} type="button" role="radio" aria-checked={inst === i.key} onClick={() => setInst(i.key)}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${inst === i.key ? "border-[#0a1a3f] bg-[#0a1a3f] text-white" : "border-[#d9e1ee] hover:border-[#0a1a3f]"}`}>
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${inst === i.key ? "border-[#0a2540] bg-[#0a2540] text-white" : "border-[#dfe5ee] hover:border-[#0a2540]"}`}>
               {i.label}
             </button>
           ))}
@@ -60,23 +60,23 @@ export default function ChillerSelector() {
         <label htmlFor="load" className={`${label} mt-8 block`}>2 · Heat load to remove (kW)</label>
         <div className="mt-3 flex items-center gap-3">
           <input id="load" type="number" inputMode="decimal" min={0} step={0.5} value={load} onChange={(e) => setLoad(e.target.value)}
-            className="w-32 rounded-xl border border-[#c5cfdf] px-4 py-3 text-2xl font-bold tabular-nums outline-none focus:border-[#00a6d6] focus:ring-4 focus:ring-[#00a6d6]/20" />
-          <span className="text-lg text-[#5b6780]">kW</span>
+            className="w-32 rounded-xl border border-[#c9d3e2] px-4 py-3 text-2xl font-bold tabular-nums outline-none focus:border-[#234982] focus:ring-4 focus:ring-[#234982]/20" />
+          <span className="text-lg text-[#56636f]">kW</span>
         </div>
         <input type="range" min={0.5} max={30} step={0.5} value={Math.min(30, kw || 0.5)} onChange={(e) => setLoad(e.target.value)} aria-label="Heat load slider"
-          className="mt-5 w-full accent-[#00a6d6]" />
-        <p className="mt-4 text-sm text-[#5b6780]">X-ray generator? Use its rated power:</p>
+          className="mt-5 w-full accent-[#234982]" />
+        <p className="mt-4 text-sm text-[#56636f]">X-ray generator? Use its rated power:</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {QUICK.map((q) => (
-            <button key={q} type="button" onClick={() => setLoad(String(q))} className={`rounded-lg border px-3 py-1.5 text-sm ${kw === q ? "border-[#00a6d6] bg-[#00a6d6]/10 font-semibold" : "border-[#d9e1ee]"}`}>{q} kW</button>
+            <button key={q} type="button" onClick={() => setLoad(String(q))} className={`rounded-lg border px-3 py-1.5 text-sm ${kw === q ? "border-[#234982] bg-[#234982]/10 font-semibold" : "border-[#dfe5ee]"}`}>{q} kW</button>
           ))}
         </div>
-        <p className="mt-6 text-sm leading-relaxed text-[#5b6780]">The heat load is in the instrument&apos;s manual, usually under &ldquo;cooling water&rdquo; or &ldquo;heat dissipation&rdquo;. We add a 20&nbsp;% margin. Our engineers confirm the final size.</p>
+        <p className="mt-6 text-sm leading-relaxed text-[#56636f]">The heat load is in the instrument&apos;s manual, usually under &ldquo;cooling water&rdquo; or &ldquo;heat dissipation&rdquo;. We add a 20&nbsp;% margin. Our engineers confirm the final size.</p>
       </div>
 
       {/* result */}
       <div className="flex flex-col rounded-2xl p-6 text-white md:p-8" style={{ background: INK }} aria-live="polite">
-        <p className={label.replace("text-[#5b6780]", "text-white/50")}>Suggested model</p>
+        <p className={label.replace("text-[#56636f]", "text-white/50")}>Suggested model</p>
         <AnimatePresence mode="wait">
           <motion.div key={pick?.name ?? "custom"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
             {pick ? (

@@ -8,7 +8,7 @@ import { SHOW_SAMPLE_CONTENT, sampleTestimonials } from "@/data/site";
 /* Testimonial carousel. In the demo it shows SAMPLE reviews, each badged "Sample";
    with SHOW_SAMPLE_CONTENT = false the section does not render until real reviews are added. */
 
-const INK = "#0a1a3f", CYAN = "#00a6d6";
+const INK = "#0a2540", CYAN = "#678fd5"; // secondary blue reads on the dark card
 
 export default function Testimonials() {
   const reduce = useReducedMotion();
@@ -45,9 +45,9 @@ export default function Testimonials() {
       </div>
       <div className="hidden flex-col gap-4 lg:flex">
         {side.map((s, k) => (
-          <button key={`${i}-${k}`} type="button" onClick={() => setI((i + 1 + k) % n)} className="flex-1 rounded-3xl border border-[#d9e1ee] bg-white p-6 text-left transition hover:border-[#00a6d6]">
-            <p className="line-clamp-4 text-[#4a5670]">&ldquo;{s.quote}&rdquo;</p>
-            <p className="mt-4 text-sm"><b>{s.role}</b> · <span className="text-[#5b6780]">{s.org}</span></p>
+          <button key={`${i}-${k}`} type="button" onClick={() => setI((i + 1 + k) % n)} className="flex-1 rounded-3xl border border-[#dfe5ee] bg-white p-6 text-left transition hover:border-[#234982]">
+            <p className="line-clamp-4 text-[#4c5966]">&ldquo;{s.quote}&rdquo;</p>
+            <p className="mt-4 text-sm"><b>{s.role}</b> · <span className="text-[#56636f]">{s.org}</span></p>
           </button>
         ))}
       </div>

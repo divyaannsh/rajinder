@@ -10,7 +10,7 @@ export default function ConceptsIndex() {
       <div className="mx-auto max-w-[1240px] px-[clamp(16px,4vw,32px)] py-[clamp(40px,6vw,80px)]">
         <Image src="/images/logo.png" alt="Rajindra Air Conditioner" width={190} height={47} className="h-auto w-[190px]" />
         <h1 className="mt-10 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-tight tracking-tight">Website design options</h1>
-        <p className="mt-3 max-w-2xl text-lg text-[#5a6478]">Five directions. Open each one, scroll through it, and tell us which you prefer — or which parts to combine.</p>
+        <p className="mt-3 max-w-2xl text-lg text-[#5a6478]">The design directions shown to the client. The final site combines Thermal and Precision in Rajindra&apos;s own colours.</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {CONCEPTS.map((c, i) => (
             <Link key={c.key} href={c.href} className="group overflow-hidden rounded-3xl border border-[#dde4ef] bg-white transition hover:-translate-y-1 hover:shadow-[0_30px_60px_-40px_rgba(7,17,43,.5)]">

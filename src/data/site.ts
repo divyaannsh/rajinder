@@ -27,6 +27,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
   { href: "/products/", label: "Products", children: true },
+  { href: "/installations/", label: "Installations" },
   { href: "/services/", label: "Services" },
   { href: "/government/", label: "Government & PSU" },
   { href: "/contact/", label: "Contact" },

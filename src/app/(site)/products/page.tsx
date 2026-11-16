@@ -5,7 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/Blocks";
 import { Reveal } from "@/components/Motion";
 import { Tilt } from "@/components/Fx";
-import { products } from "@/data/site";
+import { downloads, models, specSheet, products } from "@/data/site";
+import ModelPicker from "@/components/precision/ModelPicker";
+import { Download, FileText } from "lucide-react";
+import { SectionHeading } from "@/components/Blocks";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -46,6 +49,34 @@ export default function Products() {
           </Reveal>
         ))}
       </section>
+      <section id="models" className="scroll-mt-24 bg-ink section-y text-white">
+        <div className="container-x">
+          <SectionHeading light eyebrow="Laboratory water chillers · ±1 °C" title="Choose a model" intro="Recirculating chillers for XRD, XRF, PPMS and other instruments. Specifications as published in our brochure; larger and custom capacities are built to order." />
+          <Reveal><ModelPicker /></Reveal>
+        </div>
+      </section>
+
+      <section id="downloads" className="container-x scroll-mt-24 section-y">
+        <SectionHeading eyebrow="Downloads" title="Brochure and spec sheets" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {downloads.map((d) => (
+            <a key={d.file} href={d.file} download className="group flex items-center gap-5 rounded-2xl border border-line bg-white p-6 transition hover:border-brand">
+              <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-[#fde8e8] text-[#b42318]"><FileText className="size-7" aria-hidden="true" /></span>
+              <span className="flex-1"><b className="block text-lg">{d.title}</b><span className="text-steel">{d.note}</span></span>
+              <Download className="size-5 text-brand transition group-hover:translate-y-0.5" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <p className="mb-3 mt-8 font-semibold">Single-model spec sheets</p>
+        <div className="flex flex-wrap gap-2">
+          {models.map((m) => (
+            <a key={m.name} href={specSheet(m.name)} download className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium hover:border-ink">
+              <Download className="size-3.5" aria-hidden="true" />{m.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
       <CtaBand />
     </>
   );

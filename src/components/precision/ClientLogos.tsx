@@ -18,7 +18,7 @@ const GROUPS: { key: ClientLogo["group"] | "all"; label: string }[] = [
 
 function Tile({ c }: { c: ClientLogo }) {
   return (
-    <div className="grid h-24 w-44 shrink-0 place-items-center rounded-2xl border border-[#e3e8f1] bg-white px-4" title={c.name}>
+    <div className="grid h-24 w-44 shrink-0 place-items-center rounded-2xl border border-[#dfe5ee] bg-white px-4" title={c.name}>
       <Image src={`/images/clients/${c.file}.png`} alt={c.name} width={160} height={80} className="max-h-16 w-auto object-contain" />
     </div>
   );
@@ -48,8 +48,8 @@ export default function ClientLogos({ dark = false }: { dark?: boolean }) {
         {GROUPS.map((x) => (
           <button key={x.key} type="button" aria-pressed={g === x.key} onClick={() => setG(x.key)}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition ${dark
-              ? g === x.key ? "border-white bg-white text-[#0a1a3f]" : "border-white/25 text-white hover:border-white"
-              : g === x.key ? "border-[#0a1a3f] bg-[#0a1a3f] text-white" : "border-[#d9e1ee] bg-white text-[#0a1a3f] hover:border-[#0a1a3f]"}`}>
+              ? g === x.key ? "border-white bg-white text-[#0a2540]" : "border-white/25 text-white hover:border-white"
+              : g === x.key ? "border-[#0a2540] bg-[#0a2540] text-white" : "border-[#dfe5ee] bg-white text-[#0a2540] hover:border-[#0a2540]"}`}>
             {x.label}
           </button>
         ))}
@@ -58,21 +58,21 @@ export default function ClientLogos({ dark = false }: { dark?: boolean }) {
         <AnimatePresence mode="popLayout">
           {list.map((c) => (
             <motion.li key={c.file} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: 0.25 }}
-              className="group grid h-32 place-items-center gap-1 rounded-2xl border border-[#e3e8f1] bg-white p-4 transition hover:border-[#00a6d6] hover:shadow-[0_20px_40px_-30px_rgba(10,26,63,.6)]">
+              className="group grid h-32 place-items-center gap-1 rounded-2xl border border-[#dfe5ee] bg-white p-4 transition hover:border-[#234982] hover:shadow-[0_20px_40px_-30px_rgba(10,26,63,.6)]">
               <Image src={`/images/clients/${c.file}.png`} alt={c.name} width={160} height={80} className="max-h-[72px] w-auto object-contain transition duration-300 group-hover:scale-105" />
-              <span className="text-center text-[11px] leading-tight text-[#5b6780]">{c.name}</span>
+              <span className="text-center text-[11px] leading-tight text-[#56636f]">{c.name}</span>
             </motion.li>
           ))}
           {SHOW_SAMPLE_CONTENT && (g === "all" || g === "research") && unconfirmedClients.map((n) => (
             <motion.li key={n} layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
               className="relative grid h-32 place-items-center rounded-2xl border border-dashed border-[#d6a74a] bg-[#fffaf0] p-4 text-center">
-              <span className="text-lg font-bold text-[#0a1a3f]">{n}</span>
+              <span className="text-lg font-bold text-[#0a2540]">{n}</span>
               <span className="absolute right-2 top-2 rounded-full bg-[#fff1cc] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8a5a00]">To confirm</span>
             </motion.li>
           ))}
         </AnimatePresence>
       </ul>
-      <p className={`mt-4 text-xs ${dark ? "text-white/55" : "text-[#5b6780]"}`}>Logos as shown in the Rajindra company brochure. Logos are trademarks of their owners; use on the website needs each organisation&apos;s permission.</p>
+      <p className={`mt-4 text-xs ${dark ? "text-white/55" : "text-[#56636f]"}`}>Logos as shown in the Rajindra company brochure. Logos are trademarks of their owners; use on the website needs each organisation&apos;s permission.</p>
     </div>
   );
 }

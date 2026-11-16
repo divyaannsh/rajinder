@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, LayoutGrid } from "lucide-react";
 
 export const CONCEPTS = [
-  { href: "/", key: "cryo", name: "Cryo", line: "Dark, cinematic photos and a chiller controller readout" },
+  { href: "/", key: "final", name: "Final site", line: "Chosen design: Thermal + Precision in Rajindra colours" },
   { href: "/concepts/blueprint/", key: "blueprint", name: "Blueprint", line: "Engineering drawing: grid paper, part call-outs, title block" },
   { href: "/concepts/thermal/", key: "thermal", name: "Thermal", line: "The page cools from 38 °C to 7 °C as you scroll" },
   { href: "/concepts/institutional/", key: "institutional", name: "Institutional", line: "Formal and credentials-first, for government and defence buyers" },

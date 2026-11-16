@@ -2,20 +2,23 @@
 
 /* Design tokens. Navy from the logo, brand blue from the chiller cabinets, ice for light grounds. */
 @theme {
-  --color-ink: #07112b;
-  --color-navy: #0c1d4a;
-  --color-navy-2: #132a63;
-  --color-brand: #1f4fd8;
-  --color-brand-600: #1840b3;
-  --color-sky: #38bdf8;
-  --color-ice: #eef3fb;
-  --color-ice-2: #e2eaf7;
-  --color-steel: #5a6478;
-  --color-line: #dde4ef;
+  /* Rajindra colour code, from the original site (scheme-01.css) and the logo */
+  --color-ink: #0a2540;        /* original title colour; dark grounds */
+  --color-navy: #28156e;       /* logo indigo */
+  --color-navy-2: #3a248a;
+  --color-brand: #234982;      /* original --primary-color */
+  --color-brand-600: #1b3a69;
+  --color-sky: #678fd5;        /* original --secondary-color */
+  --color-frost: #a9c1ef;      /* light tint of the secondary, for text on dark */
+  --color-ice: #f4f7fb;        /* original --tertiary-color */
+  --color-ice-2: #e6ecf6;
+  --color-steel: #56636f;      /* body text; darker than the original #7b8893 so it passes contrast */
+  --color-line: #dfe5ee;
+  --color-lilac: #b9a8f0;      /* light tint of the logo indigo, for the "38°" in the hero */
   --color-amber: #f59e0b;
 
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-marquee: marquee 38s linear infinite;
@@ -54,7 +57,7 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.025em; }
   /* Design concepts set their own typeface on the page wrapper; headings follow it. */
   .concept :where(h1, h2, h3, h4) { font-family: inherit; }
 }

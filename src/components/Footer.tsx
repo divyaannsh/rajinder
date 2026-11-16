@@ -11,7 +11,10 @@ export default function Footer() {
       <div className="grid-lines absolute inset-0 -z-10 opacity-50" />
       <div className="container-x grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div>
-          <Image src="/images/logo-white.png" alt="Rajindra Air Conditioner" width={190} height={47} className="h-auto w-[190px]" />
+          {/* Same colour logo as the header, on a white plate so it reads on the navy footer. */}
+          <span className="keep-white inline-block rounded-xl bg-white px-4 py-3">
+            <Image src="/images/logo.png" alt="Rajindra Air Conditioner" width={184} height={45} className="h-auto w-[184px]" />
+          </span>
           <p className="mt-6 max-w-sm leading-relaxed text-white/65">
             Trusted manufacturer and supplier of high-performance industrial water chillers and advanced cooling solutions:
             energy-efficient, durable and precision-engineered for industrial and process cooling.
@@ -21,6 +24,7 @@ export default function Footer() {
           <h2 className={col}>Company</h2>
           <ul className="grid gap-3">
             <li><Link className={link} href="/about/">About us</Link></li>
+            <li><Link className={link} href="/installations/">Installations</Link></li>
             <li><Link className={link} href="/services/">Services</Link></li>
             <li><Link className={link} href="/government/">Government &amp; PSU buyers</Link></li>
             <li><Link className={link} href="/contact/">Contact</Link></li>

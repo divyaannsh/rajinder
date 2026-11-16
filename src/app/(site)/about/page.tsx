@@ -5,7 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { CertMarquee, CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
 import { Counter, Reveal } from "@/components/Motion";
 import { RevealImage, ScrollBand, Tilt } from "@/components/Fx";
-import { certifications, founder } from "@/data/site";
+import { certifications, founder, heritage, installs } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -21,12 +21,14 @@ export default function About() {
         <div>
           <SectionHeading eyebrow="Welcome" title="Built for the demands of modern industry" />
           <Reveal>
+            <p className="mb-4 text-lg leading-relaxed">Rajindra Airconditioners was incorporated in {heritage.since}. We manufacture, supply and export industrial water chillers and commercial air conditioning systems, and also provide chiller accessories and panel air conditioners.</p>
             <p className="text-lg leading-relaxed">Rajindra Airconditioners is a leading manufacturer and supplier of high-quality industrial water chillers and advanced cooling systems, designed to meet the demanding needs of modern industries. With a strong focus on engineering excellence, we deliver reliable, energy-efficient, and performance-driven cooling solutions for process and machine applications.</p>
             <p className="mt-4 leading-relaxed text-steel">Our products are built using premium components and robust designs to ensure consistent temperature control, long operational life, and dependable performance in challenging industrial environments. From compact portable chillers to customized process cooling systems, we are committed to providing solutions that enhance productivity and operational efficiency.</p>
             <p className="mt-4 leading-relaxed text-steel">Driven by quality, innovation, and customer satisfaction, Rajindra Airconditioners continues to support industries with cooling systems that perform reliably and efficiently over the long term.</p>
-            <div className="mt-10 flex gap-12">
-              <div><p className="font-display text-5xl font-extrabold text-brand"><Counter to={850} suffix="+" /></p><p className="mt-2 text-steel">Projects completed</p></div>
-              <div><p className="font-display text-5xl font-extrabold text-brand"><Counter to={99} suffix="%" /></p><p className="mt-2 text-steel">Customer satisfaction</p></div>
+            <div className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
+              <div><p className="font-display text-5xl font-extrabold text-brand">{heritage.since}</p><p className="mt-2 text-steel">Incorporated</p></div>
+              <div><p className="font-display text-5xl font-extrabold text-brand"><Counter to={Number(heritage.clients)} /></p><p className="mt-2 text-steel">Clients in India &amp; overseas</p></div>
+              <div><p className="font-display text-5xl font-extrabold text-brand"><Counter to={installs.length} /></p><p className="mt-2 text-steel">Reference installations</p></div>
             </div>
           </Reveal>
         </div>
