@@ -1,10 +1,12 @@
 import { Phone } from "lucide-react";
 import { company } from "@/data/site";
+import ChatBot from "./ChatBot";
 
-// Floating call and WhatsApp buttons (the original site had both).
+// Floating chat, call and WhatsApp buttons (the original site had call and WhatsApp).
 export default function WhatsAppButton() {
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
+      <ChatBot />
       <a
         href={`tel:${company.phoneTel}`}
         aria-label={`Call ${company.phoneDisplay}`}
