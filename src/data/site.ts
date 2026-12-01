@@ -16,8 +16,9 @@ export const company = {
     "Plot no 487, near Garg glass and plywood, Udyog Kendra 2, UPSIDC Site A, Ecotech III, Greater Noida, Habibpur, Uttar Pradesh 201306",
   // The full street address makes Google pick a "Plot No.487" in West Delhi; the estate name pins the factory.
   factoryMapQuery: "Udyog Kendra 2, Ecotech III, Greater Noida, Uttar Pradesh 201306",
-  founded: "© 2025 Rajindra Chiller",
-  lastUpdated: "14 November 2026",
+  // Set when the site is built (static export), so the year and date stay current.
+  founded: `© ${new Date().getFullYear()} Rajindra Chiller`,
+  lastUpdated: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }),
 };
 
 export const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(company.factoryMapQuery)}&output=embed`;
@@ -338,6 +339,47 @@ export const clientLogos: ClientLogo[] = [
   { file: "mitsui-kinzoku", name: "Mitsui Kinzoku", group: "industry" },
   { file: "continental", name: "Continental ContiTech", group: "industry" },
   { file: "idemia", name: "IDEMIA", group: "industry" },
+];
+
+// Further clients named by the company. Logos from Wikimedia Commons (DRDO labs reuse the DRDO logo);
+// IIT Delhi is in clientLogos above; IIT Palakkad is left out (no logo found). Same permission caveat as the brochure logos above.
+// Already covered by a logo above, so not repeated: Sun Pharma, Torrent, Mankind, Delhi University, Mitsui Kinzoku.
+export const clientNames: { name: string; place?: string; logo: string; group: ClientLogo["group"] }[] = [
+  { name: "NSTL", place: "Visakhapatnam", group: "research", logo: "drdo" },
+  { name: "RCI", place: "Hyderabad", group: "research", logo: "drdo" },
+  { name: "SSPL", place: "Delhi", group: "research", logo: "drdo" },
+  { name: "LASTEC", place: "Delhi", group: "research", logo: "drdo" },
+  { name: "SF Complex (DRDO)", place: "Jagdalpur", group: "research", logo: "drdo" },
+  { name: "IIT Bombay", group: "academic", logo: "iit-bombay" },
+  { name: "IIT Madras", group: "academic", logo: "iit-madras" },
+  { name: "IIT Kanpur", group: "academic", logo: "iit-kanpur" },
+  { name: "IIT Kharagpur", group: "academic", logo: "iit-kharagpur" },
+  { name: "IIT Roorkee", group: "academic", logo: "iit-roorkee" },
+  { name: "IIT Guwahati", group: "academic", logo: "iit-guwahati" },
+  { name: "IIT (BHU) Varanasi", group: "academic", logo: "iit-bhu" },
+  { name: "IIT (ISM) Dhanbad", group: "academic", logo: "iit-ism" },
+  { name: "IIT Hyderabad", group: "academic", logo: "iit-hyderabad" },
+  { name: "IIT Indore", group: "academic", logo: "iit-indore" },
+  { name: "IIT Gandhinagar", group: "academic", logo: "iit-gandhinagar" },
+  { name: "IIT Bhubaneswar", group: "academic", logo: "iit-bhubaneswar" },
+  { name: "IIT Jodhpur", group: "academic", logo: "iit-jodhpur" },
+  { name: "IIT Patna", group: "academic", logo: "iit-patna" },
+  { name: "IIT Ropar", group: "academic", logo: "iit-ropar" },
+  { name: "IIT Mandi", group: "academic", logo: "iit-mandi" },
+  { name: "IIT Tirupati", group: "academic", logo: "iit-tirupati" },
+  { name: "IIT Bhilai", group: "academic", logo: "iit-bhilai" },
+  { name: "IIT Goa", group: "academic", logo: "iit-goa" },
+  { name: "IIT Jammu", group: "academic", logo: "iit-jammu" },
+  { name: "IIT Dharwad", group: "academic", logo: "iit-dharwad" },
+  { name: "IISc", place: "Bengaluru", group: "academic", logo: "iisc" },
+  { name: "BEML", place: "KGF", group: "psu", logo: "beml" },
+  { name: "BEML", place: "Bengaluru", group: "psu", logo: "beml" },
+  { name: "HAL", place: "Bengaluru", group: "psu", logo: "hal" },
+  { name: "BEL", place: "Bengaluru", group: "psu", logo: "bel" },
+  { name: "IPCA Pharma", group: "industry", logo: "ipca" },
+  { name: "Glenmark Pharma", group: "industry", logo: "glenmark" },
+  { name: "Lupin", place: "Vadodara", group: "industry", logo: "lupin" },
+  { name: "Maruti Suzuki", place: "Gurugram", group: "industry", logo: "maruti-suzuki" },
 ];
 
 // Named by the company but not in the brochure or reference list: shown as text only, marked "To confirm".
