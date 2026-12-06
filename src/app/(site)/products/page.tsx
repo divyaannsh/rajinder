@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/Blocks";
 import { Reveal } from "@/components/Motion";
 import { Tilt } from "@/components/Fx";
-import { downloads, models, specSheet, products } from "@/data/site";
+import { downloads, gallery, models, specSheet, products } from "@/data/site";
 import ModelPicker from "@/components/precision/ModelPicker";
 import { Download, FileText } from "lucide-react";
 import { SectionHeading } from "@/components/Blocks";
@@ -56,9 +56,23 @@ export default function Products() {
         </div>
       </section>
 
-      <section id="downloads" className="container-x scroll-mt-24 section-y">
-        <SectionHeading eyebrow="Downloads" title="Brochure and spec sheets" />
-        <div className="grid gap-4 md:grid-cols-2">
+      <section id="gallery" className="container-x scroll-mt-24 section-y">
+        <SectionHeading eyebrow="Gallery" title="Chillers from our factory" intro="Units built and tested at our Greater Noida factory before dispatch. Click a photo to see it full size." />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {gallery.map((g, i) => (
+            <Reveal key={g.src} delay={(i % 6) * 0.04}>
+              <a href={g.src} target="_blank" rel="noopener" className="keep-white group block aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-white" aria-label={`${g.alt} (full size)`}>
+                <Image src={g.src} alt={g.alt} width={600} height={750} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section id="downloads" className="scroll-mt-24 bg-ice section-y">
+        <div className="container-x">
+        <SectionHeading eyebrow="Downloads" title="Company profile, brochure and spec sheets" />
+        <div className="grid gap-4 md:grid-cols-3">
           {downloads.map((d) => (
             <a key={d.file} href={d.file} download className="group flex items-center gap-5 rounded-2xl border border-line bg-white p-6 transition hover:border-brand">
               <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-[#fde8e8] text-[#b42318]"><FileText className="size-7" aria-hidden="true" /></span>
@@ -74,6 +88,7 @@ export default function Products() {
               <Download className="size-3.5" aria-hidden="true" />{m.name}
             </a>
           ))}
+        </div>
         </div>
       </section>
 

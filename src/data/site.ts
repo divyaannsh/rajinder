@@ -142,6 +142,28 @@ export const certifications = [
   { src: "/images/cert-ukaf.png", name: "UKAF CB-004" },
 ] as const;
 
+// Registration numbers as printed on the company's Udyam, GST, GeM and ISO certificates.
+export const registrations = {
+  firmName: "Rajindra Air Conditioners",
+  udyam: "UDYAM-DL-08-0003539",
+  gstin: [
+    { value: "07AAHPG6004D1ZA", state: "Delhi" },
+    { value: "09AAHPG6004D1Z6", state: "Uttar Pradesh" },
+  ],
+  gemSellerId: "CE8F180000413503",
+  isoBody: "UK Certification & Inspection Ltd (UKAF accredited)",
+  isoVerify: "https://www.ukcertifications.org.uk/verify",
+  isoValidTo: "24 March 2028",
+};
+
+// Scanned certificates, shown as cards on the Government & PSU page. PDFs in public/downloads.
+export const certificateDocs = [
+  { title: "ISO 9001:2015", subtitle: "Quality management system", number: "UQ-2025032529", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-9001-2015.pdf", image: "/images/certs/iso-9001-2015.webp" },
+  { title: "ISO 14001:2015", subtitle: "Environmental management system", number: "UQ-2025032530", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-14001-2015.pdf", image: "/images/certs/iso-14001-2015.webp" },
+  { title: "ISO 45001:2018", subtitle: "Occupational health & safety", number: "UQ-2025032531", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-45001-2018.pdf", image: "/images/certs/iso-45001-2018.webp" },
+  { title: "Udyam (MSME) registration", subtitle: "Micro enterprise · Manufacturing", number: registrations.udyam, meta: "Registered 28 Sep 2020", file: "/downloads/rajindra-udyam-registration.pdf", image: "/images/certs/udyam-registration.webp" },
+] as const;
+
 export const faqs = [
   { q: "Do you manufacture new cooling systems?", a: "Yes, Rajindra Air Conditioner specialises in the manufacturing of brand-new industrial water chillers and air conditioning systems for commercial and industrial use." },
   { q: "Do you provide customized chiller and AC solutions?", a: "Yes, we design and manufacture customized cooling systems based on required capacity, application, and operating conditions." },
@@ -157,25 +179,38 @@ export const stats = [
 
 // Values only the company can supply. `fillIn: true` renders a yellow "to be filled" tag.
 export const procurement: { label: string; value: string; fillIn?: boolean }[] = [
-  { label: "Name of firm", value: company.legalName },
+  { label: "Name of firm", value: registrations.firmName },
   { label: "Nature of business", value: "Manufacturer & supplier — industrial water chillers and air conditioning systems" },
   { label: "Factory address", value: company.factory },
   { label: "Office address", value: company.office },
-  { label: "Udyam (MSME) registration no.", value: "Add Udyam no.", fillIn: true },
-  { label: "GSTIN", value: "Add GSTIN", fillIn: true },
-  { label: "GeM seller ID", value: "Add GeM seller ID, or remove this row", fillIn: true },
-  { label: "ISO 9001:2015 certificate no.", value: "Add certificate no. & validity", fillIn: true },
+  { label: "Udyam (MSME) registration no.", value: `${registrations.udyam} (Micro enterprise, manufacturing)` },
+  { label: "GSTIN", value: registrations.gstin.map((g) => `${g.value} (${g.state})`).join(" · ") },
+  { label: "GeM seller ID", value: registrations.gemSellerId },
+  { label: "ISO certificates", value: `${certificateDocs.filter((c) => c.title.startsWith("ISO")).map((c) => `${c.title} (${c.number})`).join(" · ")} — valid to ${registrations.isoValidTo}` },
   { label: "Contact for tenders & RFQs", value: `${company.phoneDisplay} · ${company.email}` },
 ];
 
-export const documents = [
-  "Company profile",
-  "ISO 9001:2015 certificate",
-  "CE certificate",
-  "Udyam (MSME) certificate",
-  "GST registration certificate",
-  "Product catalogue & technical data",
-] as const;
+// Photos of Rajindra chillers (studio shots first, then the factory floor). Files in public/images/gallery.
+export const gallery = [
+  "Air-cooled water chiller with top-mounted fan",
+  "Water chiller with top fan and pressure gauges",
+  "Water chiller with control panel and isolator switch",
+  "Large air-cooled chiller installed outdoors",
+  "Air-cooled chiller with twin condenser grilles",
+  "Panel chiller with digital controller and gauges",
+  "Large air-cooled chiller on the factory floor",
+  "Water chiller with control panel in the factory",
+  "Compact water chiller on castor wheels",
+  "Portable chiller, condenser fan side",
+  "Compact chiller with front air grille",
+  "Water chiller in the workshop",
+  "Chiller unit, side view",
+  "Chiller with dual controllers and isolator switches",
+  "Tall panel chiller with control panel",
+  "Portable chiller with condenser fan",
+  "Water chiller ready for dispatch",
+  "Portable chiller, rear view",
+].map((alt, i) => ({ src: `/images/gallery/chiller-${String(i + 1).padStart(2, "0")}.webp`, alt }));
 
 export const welcome = [
   "Rajindra Air Conditioner is a trusted manufacturer and supplier of new air conditioning systems and industrial water chillers, based in Greater Noida, Uttar Pradesh.",
@@ -304,7 +339,9 @@ export const cityCoords: Record<string, [number, number]> = {
 };
 
 // Spec sheets and brochure offered for download (files in /public/downloads).
+// Company profile PDF is generated from this file by `node tools/make-company-profile.mjs`.
 export const downloads = [
+  { file: "/downloads/rajindra-company-profile.pdf", title: "Company profile", note: "6 pages · PDF" },
   { file: "/downloads/rajindra-brochure.pdf", title: "Company brochure", note: "4 pages · PDF" },
   { file: "/downloads/rajindra-spec-sheets.pdf", title: "All models — spec sheets", note: "5 pages · PDF" },
 ] as const;

@@ -1,10 +1,10 @@
 // Website chatbot: answers ONLY from the site's own data (site.ts). No AI, no server.
 // A question it cannot match, or one whose answer is not on the website (prices, delivery time,
-// GSTIN, unconfirmed clients…), is sent to a phone call / WhatsApp instead of being guessed.
+// unconfirmed clients…), is sent to a phone call / WhatsApp instead of being guessed.
 
 import {
-  afterSales, certifications, clientLogos, clientNames, company, downloads, faqs, founder, heritage,
-  industries, installs, labApplications, labReasons, models, products, specialities, unconfirmedClients,
+  afterSales, certificateDocs, certifications, clientLogos, clientNames, company, downloads, faqs, founder, heritage,
+  industries, installs, labApplications, labReasons, models, products, registrations, specialities, unconfirmedClients,
 } from "./site";
 
 export type BotLink = { label: string; href: string; external?: boolean };
@@ -173,8 +173,17 @@ const INTENTS: Intent[] = [
         `Installations in: ${cities.slice(0, 14).join(", ")} and more.\nAsk me about a specific organisation, e.g. "IIT Roorkee".`,
       links: [{ label: "Full reference list", href: "/installations/" }],
     }) },
-  { id: "certs", keys: ["iso", "ce", "certified", "certificate", "certificates", "certification", "msme", "ukca", "ukaf", "udyam", "qro", "quality", "standard", "approved"],
-    reply: () => ({ text: `We are certified: ${certifications.map((c) => c.name).join(", ")}.\nWe are a CE, UKCA and ISO certified MSME manufacturer.`, links: [{ label: "Government & PSU details", href: "/government/" }] }) },
+  { id: "certs", keys: ["iso", "ce", "certified", "certificate", "certificates", "certification", "msme", "ukca", "ukaf", "udyam", "qro", "quality", "standard", "approved", "9001", "14001", "45001"],
+    reply: () => ({
+      text:
+        `We are a CE, UKCA and ISO certified MSME manufacturer.\n` +
+        `${list(certificateDocs.map((c) => `${c.title}: ${c.number} (${c.meta.toLowerCase()})`))}\n` +
+        `Other certifications: ${certifications.filter((c) => !c.name.startsWith("ISO")).map((c) => c.name).join(", ")}.`,
+      links: [
+        ...certificateDocs.map((c) => ({ label: `${c.title} (PDF)`, href: c.file, external: true })),
+        { label: "Government & PSU details", href: "/government/" },
+      ],
+    }) },
   { id: "about", keys: ["about", "company", "since", "established", "experience", "years", "history", "kab se", "purani", "who are you", "rajindra", "kaun ho", "kya karte", "introduction", "details"],
     reply: () => ({ text: `${company.name} has built industrial and laboratory water chillers since ${heritage.since}, in our own factory in Greater Noida. We design, manufacture, install and service cooling systems for industry, research labs and government.`, links: [{ label: "About us", href: "/about/" }] }) },
   { id: "founder", keys: ["founder", "owner", "ceo", "director", "malik", "manoj", "manoj gupta", "who runs", "head", "md"],
@@ -195,10 +204,17 @@ const INTENTS: Intent[] = [
     reply: () => ({ text: `Industries we cool:\n${list(industries.map((i) => `${i.title}: ${i.text}`))}`, links: [{ label: "Services", href: "/services/" }] }) },
   { id: "energy", keys: ["energy", "power saving", "efficient", "efficiency", "bijli", "electricity", "hot gas", "pid", "water saving", "accurate", "stable", "why choose", "why rajindra", "kyun"],
     reply: () => ({ text: `Why our lab chillers:\n${list(labReasons.map((r) => `${r.title}: ${r.text}`))}` }) },
-  { id: "govt", keys: ["government", "govt", "tender", "tenders", "gem", "psu", "rfq", "vendor", "registration", "gst", "gstin", "sarkari", "procurement", "purchase order"],
+  { id: "govt", keys: ["government", "govt", "tender", "tenders", "gem", "gem id", "seller id", "psu", "rfq", "vendor", "registration", "gst", "gstin", "gst number", "sarkari", "procurement", "purchase order"],
     reply: () => ({
-      text: `Vendor details, certificates and a product table for government and PSU buyers are on our Government & PSU page. For tender documents, GSTIN or GeM details, please contact our team.`,
-      links: [{ label: "Government & PSU", href: "/government/" }, CALL], call: true,
+      text:
+        `Our registration details (${registrations.firmName}):\n` +
+        list([
+          ...registrations.gstin.map((g) => `GSTIN (${g.state}): ${g.value}`),
+          `GeM seller ID: ${registrations.gemSellerId}`,
+          `Udyam (MSME): ${registrations.udyam}`,
+        ]) +
+        `\n\nCertificates and a product table are on our Government & PSU page. For other tender documents, please contact our team.`,
+      links: [{ label: "Government & PSU", href: "/government/" }, CALL],
     }) },
   { id: "downloads", keys: ["brochure", "catalogue", "catalog", "pdf", "download", "datasheet", "data sheet", "spec sheet", "profile", "company profile"],
     reply: () => ({ text: "You can download these:", links: downloads.map((d) => ({ label: `${d.title} (${d.note})`, href: d.file, external: true })) }) },

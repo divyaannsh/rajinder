@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin } from "lucide-react";
-import { company, products } from "@/data/site";
+import { company, products, registrations } from "@/data/site";
 
 export default function Footer() {
   const col = "mb-5 text-[12px] font-semibold uppercase tracking-[.16em] text-sky";
@@ -52,6 +52,9 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-white/50">
           <span>{company.founded}. All rights reserved.</span>
+          <span>
+            GSTIN {registrations.gstin.map((g) => `${g.value} (${g.state})`).join(" · ")} · Udyam {registrations.udyam} · GeM seller ID {registrations.gemSellerId}
+          </span>
           <span>Last updated: {company.lastUpdated}</span>
         </div>
       </div>

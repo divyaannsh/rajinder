@@ -53,10 +53,10 @@ export default function About() {
         </div>
       </section>
 
-      <ScrollBand dark words={["CE", "UKCA", "ISO 9001:2015", "MSME registered", "QRO certified"]} />
+      <ScrollBand dark words={["CE", "UKCA", "ISO 9001:2015", "ISO 14001:2015", "ISO 45001:2018", "MSME registered", "QRO certified"]} />
 
       <section className="container-x section-y">
-        <SectionHeading center eyebrow="Certified & trusted manufacturer" title="CE, UKCA & ISO certified MSME manufacturer" intro="Rajindra Airconditioners operates as a fully compliant MSME-registered manufacturer, adhering to internationally recognised quality and safety standards including CE, UKCA, ISO, and QRO certifications. We proudly work with reputed brands and industrial partners, delivering cooling systems that meet both domestic and international requirements." />
+        <SectionHeading center eyebrow="Certified & trusted manufacturer" title="CE, UKCA & ISO certified MSME manufacturer" intro="Rajindra Airconditioners operates as a fully compliant MSME-registered manufacturer, adhering to internationally recognised quality and safety standards including CE, UKCA, ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational health & safety) and QRO certifications. We proudly work with reputed brands and industrial partners, delivering cooling systems that meet both domestic and international requirements." />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {certifications.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.05} className="keep-white grid place-items-center gap-3 rounded-3xl border border-line bg-white p-6 text-center">
