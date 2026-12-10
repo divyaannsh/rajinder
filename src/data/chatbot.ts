@@ -53,7 +53,8 @@ const productReply = (slug: string): BotReply => {
 };
 
 const modelLine = (m: (typeof models)[number]) =>
-  `${m.name}: ${kw(m.capacityW)} cooling, ${m.tank} tank, ${m.pump} pump, ${m.supply}, about ${m.weight} kg`;
+  [`${m.name}: ${kw(m.capacityW)} cooling`, m.tank && `${m.tank} tank`, m.pump && `${m.pump} pump`, m.supply, m.weight && `weight ${m.weight.toLowerCase()}`]
+    .filter(Boolean).join(", ") + (m.tank ? "" : " (other specifications on request)");
 
 function modelReply(ton: number): BotReply {
   const m = models.find((x) => parseFloat(x.name.replace(/[^\d.]/g, "")) === ton);
@@ -91,7 +92,7 @@ const ALIAS: Record<string, string> = {
   "iit varanasi": "IIT (BHU) Varanasi", "du": "University of Delhi", "delhi university": "University of Delhi",
   "iocl": "Indian Oil R&D", "indian oil": "Indian Oil R&D", "iisc": "IISc Bengaluru", "iiser": "IISER Mohali",
   "sun pharmaceutical": "Sun Pharma", "maruti": "Maruti Suzuki Gurugram", "sail": "SAIL Durgapur", "gsi": "Geological Survey of India",
-  "npl": "National Physical Laboratory", "jsw": "", "beml": "BEML KGF", "hal": "HAL Bengaluru", "bel": "BEL Bengaluru",
+  "npl": "National Physical Laboratory", "jsw": "", "beml": "BEML KGF", "hal": "HAL Bengaluru", "bharat heavy electricals": "BHEL", "bel": "BEL Bengaluru",
   "drdo": "DRDO", "jubilant": "Jubilant Generics", "ambuja": "Ambuja Cements", "arcelormittal": "ArcelorMittal Nippon Steel India",
   "imtech": "CSIR-IMTECH", "cbri": "CBRI Roorkee", "nii": "National Institute of Immunology", "thapar": "Thapar Institute of Engineering & Technology",
   "shiv nadar": "Shiv Nadar University", "jspl": "JSPL", "nuvoco": "Nuvoco Vistas Corp.", "ipca": "IPCA Pharma", "mkci": "Mitsui Kinzoku",
@@ -169,7 +170,7 @@ const INTENTS: Intent[] = [
   { id: "clients", keys: ["client", "clients", "customer", "customers", "reference", "references", "kis kis", "kaun kaun", "kisko", "worked with", "installations", "installed", "kahan kahan", "where installed", "track record", "iit", "iits"],
     reply: () => ({
       text:
-        `Since ${heritage.since}, our chillers have gone to ${heritage.clients}+ clients across India, including DRDO labs, IITs, IISc, national laboratories, PSUs (HAL, BEL, BEML, SAIL, Indian Oil) and pharma companies (Sun Pharma, Lupin, Glenmark, Torrent, Mankind).\n\n` +
+        `Since ${heritage.since}, our chillers have gone to ${heritage.clients}+ clients across India, including DRDO labs, IITs, IISc, national laboratories, PSUs (HAL, BHEL, BEL, BEML, SAIL, Indian Oil) and pharma companies (Sun Pharma, Lupin, Glenmark, Torrent, Mankind).\n\n` +
         `Installations in: ${cities.slice(0, 14).join(", ")} and more.\nAsk me about a specific organisation, e.g. "IIT Roorkee".`,
       links: [{ label: "Full reference list", href: "/installations/" }],
     }) },

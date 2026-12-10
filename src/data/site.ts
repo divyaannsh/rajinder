@@ -13,7 +13,7 @@ export const company = {
   hours: "Mon – Sat, 10:00 – 18:30",
   office: "F-45, Jor Bagh Rd, Block G, BK Dutt Colony, New Delhi, Delhi 110003",
   factory:
-    "Plot no 487, near Garg glass and plywood, Udyog Kendra 2, UPSIDC Site A, Ecotech III, Greater Noida, Habibpur, Uttar Pradesh 201306",
+    "Plot no 487, Udyog Kendra 2, UPSIDC Site A, Ecotech III, Greater Noida, Habibpur, Uttar Pradesh 201306",
   // The full street address makes Google pick a "Plot No.487" in West Delhi; the estate name pins the factory.
   factoryMapQuery: "Udyog Kendra 2, Ecotech III, Greater Noida, Uttar Pradesh 201306",
   // Set when the site is built (static export), so the year and date stay current.
@@ -70,7 +70,7 @@ export const products: Product[] = [
       "Rajindra Airconditioners offers advanced inverter chillers designed for energy-efficient and precise industrial cooling.",
       "Equipped with inverter-driven compressors, these chillers automatically adjust cooling capacity based on load demand, ensuring lower power consumption.",
     ],
-    image: "/images/chiller-air-water-cooled.webp",
+    image: "/images/models/1.0-t.webp", // the company's 1 ton inverter chiller
     application: "Variable-load process cooling",
     type: "Inverter compressor",
     uses: ["Variable process loads", "Precision cooling", "Energy-conscious plants"],
@@ -307,14 +307,29 @@ export const installs: { org: string; place: string; use: string; sector: Sector
   { org: "JSPL", place: "Angul", use: "4 kW XRF generator (PANalytical)", sector: "industry" },
 ];
 
-// Technical specifications, as printed in the brochure. Odd values are flagged for the company to confirm.
-export const models = [
-  { name: "1.0-T", capacityW: 3500, flow: "3.5", pump: "Gun metal", tank: "25 L", size: "26 × 24 × 30", weight: 50, supply: "230 V, 50/60 Hz" },
-  { name: "2.0-T", capacityW: 7034, flow: "6", pump: "Gun metal / SS", tank: "35 L", size: "30 × 36 × 40", weight: 100, supply: "440 V, 50/60 Hz" },
-  { name: "3.0-T", capacityW: 10551, flow: "8", pump: "Gun metal / SS", tank: "50 L", size: "87 × 81 × 84", weight: 150, supply: "440 V, 50/60 Hz" },
-  { name: "RAC 5.0-T", capacityW: 16000, flow: "76", pump: "Centrifugal", tank: "40 L", size: "90 × 90 × 125", weight: 350, supply: "440 V, 50/60 Hz" },
-  { name: "10.0-T", capacityW: 35169, flow: "30", pump: "Gun metal / SS", tank: "100 L", size: "—", weight: 450, supply: "440 V, 50/60 Hz" },
-] as const;
+// Technical specifications. Updated by the company on 9 Dec 2026 (1, 2, 3 and 5 ton values; 0.3, 0.5 and 1.5 ton added).
+// Dimensions are not shown, at the company's request. A value left out shows as "On request".
+// 0.3-T, 0.5-T and 1.5-T: only the rated capacity is known so far (1 ton of refrigeration = 3,517 W).
+// photo: the company's own photo of that size (sent 9 Dec 2026); models without one show a representative photo.
+export type Model = { name: string; capacityW: number; flow?: string; pump?: string; tank?: string; weight?: string; supply?: string; photo?: string };
+export const models: readonly Model[] = [
+  { name: "0.3-T", capacityW: 1055, photo: "/images/models/0.3-t.webp" },
+  { name: "0.5-T", capacityW: 1758 },
+  { name: "1.0-T", capacityW: 3500, flow: "3.5", pump: "SS", tank: "25 L", weight: "Above 50 kg", supply: "230 V, 50/60 Hz", photo: "/images/models/1.0-t.webp" },
+  { name: "1.5-T", capacityW: 5276, photo: "/images/models/1.5-t.webp" },
+  { name: "2.0-T", capacityW: 7034, flow: "6", pump: "Gun metal / SS", tank: "45 L", weight: "60–70 kg", supply: "440 V, 50/60 Hz" },
+  { name: "3.0-T", capacityW: 10551, flow: "8", pump: "Gun metal / SS", tank: "75 L", weight: "80 kg", supply: "440 V, 50/60 Hz" },
+  { name: "RAC 5.0-T", capacityW: 18000, flow: "50", pump: "Centrifugal", tank: "75 L", weight: "150 kg", supply: "440 V, 50/60 Hz" },
+  { name: "10.0-T", capacityW: 35169, flow: "30", pump: "Gun metal / SS", tank: "100 L", weight: "450 kg", supply: "440 V, 50/60 Hz", photo: "/images/models/10.0-t.webp" },
+];
+
+/** Spec rows for a model, as shown on the site, the spec sheets and the company profile. */
+export const ON_REQUEST = "On request";
+export const REPRESENTATIVE_PHOTO = "/images/lab-chiller.webp";
+export const modelSpecs = (m: Model): [string, string][] => [
+  ["Pump flow", m.flow ? `${m.flow} L/min` : ON_REQUEST], ["Pump type", m.pump ?? ON_REQUEST], ["Tank capacity", m.tank ?? ON_REQUEST],
+  ["Weight", m.weight ?? ON_REQUEST], ["Power supply", m.supply ?? ON_REQUEST],
+];
 
 export const labReasons = [
   { title: "High energy efficiency", text: "Hot gas bypass returns hot, uncondensed refrigerant through the condenser coil, so the compressor is not cycled on and off." },
@@ -343,12 +358,12 @@ export const cityCoords: Record<string, [number, number]> = {
 export const downloads = [
   { file: "/downloads/rajindra-company-profile.pdf", title: "Company profile", note: "6 pages · PDF" },
   { file: "/downloads/rajindra-brochure.pdf", title: "Company brochure", note: "4 pages · PDF" },
-  { file: "/downloads/rajindra-spec-sheets.pdf", title: "All models — spec sheets", note: "5 pages · PDF" },
+  { file: "/downloads/rajindra-spec-sheets.pdf", title: "All models — spec sheets", note: `${models.length} pages · PDF` },
 ] as const;
 export const specSheet = (model: string) => `/downloads/spec-${model.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/-+$/, "")}.pdf`;
 
 /* ───────── Demo content: set to false before launch ─────────
-   true  → sample testimonials and unconfirmed client names are shown (marked "Sample"/"To confirm")
+   true  → sample testimonials are shown (marked "Sample")
    false → only confirmed content renders */
 export const SHOW_SAMPLE_CONTENT = true;
 
@@ -412,6 +427,7 @@ export const clientNames: { name: string; place?: string; logo: string; group: C
   { name: "BEML", place: "KGF", group: "psu", logo: "beml" },
   { name: "BEML", place: "Bengaluru", group: "psu", logo: "beml" },
   { name: "HAL", place: "Bengaluru", group: "psu", logo: "hal" },
+  { name: "BHEL", group: "psu", logo: "bhel" },
   { name: "BEL", place: "Bengaluru", group: "psu", logo: "bel" },
   { name: "IPCA Pharma", group: "industry", logo: "ipca" },
   { name: "Glenmark Pharma", group: "industry", logo: "glenmark" },
@@ -419,7 +435,7 @@ export const clientNames: { name: string; place?: string; logo: string; group: C
   { name: "Maruti Suzuki", place: "Gurugram", group: "industry", logo: "maruti-suzuki" },
 ];
 
-// Named by the company but not in the brochure or reference list: shown as text only, marked "To confirm".
+// Not shown on the site (the company asked to remove them, 9 Dec 2026). Kept so the chatbot never claims them.
 export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry of Defence", "Ministry of Home Affairs"] as const;
 
 // SAMPLE reviews for the demo only. Not real quotes: replace with real reviews (with permission) before launch.

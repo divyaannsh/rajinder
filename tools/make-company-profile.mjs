@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import sharp from "sharp";
 import {
   afterSales, certificateDocs, clientNames, company, founder, gallery, govClients, heritage,
-  industries, installs, labApplications, models, products, reasons, registrations, specialities, stats, welcome,
+  industries, installs, labApplications, modelSpecs, models, products, reasons, registrations, specialities, stats, welcome,
 } from "../src/data/site.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -108,8 +108,8 @@ const productsPage = `<section class="page">${head("Products")}
   <div class="grid3">${products.map((p) => `<div class="card"><img src="${img(p.image)}" alt="" style="width:100%;height:38mm;object-fit:contain;margin-bottom:3mm">
     <h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><p style="margin-top:2mm"><b>Application:</b> ${esc(p.application)}<br><b>Type:</b> ${esc(p.type)}</p></div>`).join("")}</div>
   <div class="sec"><div class="kick">Laboratory chillers</div><h2>Standard models</h2>
-    <table><thead><tr><th>Model</th><th>Cooling capacity</th><th>Pump flow</th><th>Pump</th><th>Tank</th><th>Size (cm)</th><th>Weight</th><th>Supply</th></tr></thead>
-    <tbody>${models.map((m) => `<tr><td><b>${esc(m.name)}</b></td><td>${m.capacityW.toLocaleString("en-IN")} W</td><td>${esc(m.flow)} L/min</td><td>${esc(m.pump)}</td><td>${esc(m.tank)}</td><td>${esc(m.size)}</td><td>${m.weight} kg</td><td>${esc(m.supply)}</td></tr>`).join("")}</tbody></table>
+    <table><thead><tr><th>Model</th><th>Cooling capacity</th><th>Pump flow</th><th>Pump</th><th>Tank</th><th>Weight</th><th>Supply</th></tr></thead>
+    <tbody>${models.map((m) => `<tr><td><b>${esc(m.name)}</b></td><td>${m.capacityW.toLocaleString("en-IN")} W</td>${modelSpecs(m).map(([, v]) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p style="margin-top:3mm;font-size:8.8pt">Industrial chillers are designed to each requirement: share the application and required cooling capacity for a technical offer.</p></div>
   <div class="sec"><div class="kick">Laboratory chillers are used with</div><div class="chips" style="margin-top:3mm">${labApplications.map((a) => `<span>${esc(a)}</span>`).join("")}</div></div>
   ${foot(3)}</section>`;

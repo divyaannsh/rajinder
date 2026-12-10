@@ -51,7 +51,7 @@ export default function Products() {
       </section>
       <section id="models" className="scroll-mt-24 bg-ink section-y text-white">
         <div className="container-x">
-          <SectionHeading light eyebrow="Laboratory water chillers · ±1 °C" title="Choose a model" intro="Recirculating chillers for XRD, XRF, PPMS and other instruments. Specifications as published in our brochure; larger and custom capacities are built to order." />
+          <SectionHeading light eyebrow="Laboratory water chillers · ±1 °C" title="Choose a model" intro="Recirculating chillers for XRD, XRF, PPMS and other instruments. Standard specifications; larger and custom capacities are built to order." />
           <Reveal><ModelPicker /></Reveal>
         </div>
       </section>

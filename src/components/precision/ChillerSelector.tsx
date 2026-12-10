@@ -82,7 +82,7 @@ export default function ChillerSelector() {
             {pick ? (
               <>
                 <p className="mt-2 text-[clamp(3rem,7vw,4.6rem)] font-bold leading-none tracking-[-.03em]">{pick.name}</p>
-                <p className="mt-3 text-white/70">{(pick.capacityW / 1000).toFixed(1)} kW cooling · {pick.tank} tank · {pick.flow} L/min · {pick.supply}</p>
+                <p className="mt-3 text-white/70">{[`${(pick.capacityW / 1000).toFixed(1)} kW cooling`, pick.tank && `${pick.tank} tank`, pick.flow && `${pick.flow} L/min`, pick.supply ?? "other specifications on request"].filter(Boolean).join(" · ")}</p>
               </>
             ) : (
               <>

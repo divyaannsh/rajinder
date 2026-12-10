@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
-import { models, specSheet } from "@/data/site";
+import { REPRESENTATIVE_PHOTO, modelSpecs, models, specSheet } from "@/data/site";
 
 // Rajindra colours: title navy, primary blue, secondary blue (original site scheme).
 const INK = "#0a2540";
@@ -13,17 +14,17 @@ const mono = "font-mono";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function ModelPicker() {
-  const [i, setI] = useState(1);
+  const [i, setI] = useState(() => Math.max(0, models.findIndex((x) => x.name === "2.0-T")));
   const m = models[i];
   const max = models[models.length - 1].capacityW;
   const rows: [string, string][] = [
     ["Cooling capacity", `${m.capacityW.toLocaleString("en-IN")} W`], ["Temperature stability", "±1 °C"], ["Control", "Digital"],
-    ["Pump flow", `${m.flow} L/min`], ["Pump type", m.pump], ["Tank capacity", m.tank], ["Dimensions (cm)", m.size], ["Weight", `${m.weight} kg`], ["Power supply", m.supply],
+    ...modelSpecs(m),
   ];
   return (
     <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
       <div>
-        <div role="tablist" aria-label="Chiller models" className="grid grid-cols-5 gap-2">
+        <div role="tablist" aria-label="Chiller models" className="grid grid-cols-4 gap-2">
           {models.map((x, k) => (
             <button key={x.name} role="tab" aria-selected={k === i} onClick={() => setI(k)}
               className={`rounded-xl border px-2 py-3 text-center text-sm font-semibold transition ${k === i ? "border-[#678fd5] bg-[#678fd5] text-[#0a2540]" : "border-white/15 bg-white/5 text-white hover:border-white/40"}`}>
@@ -47,6 +48,17 @@ export default function ModelPicker() {
           </div>
         </div>
       </div>
+      <div>
+      <div className="relative mb-4 h-[clamp(220px,26vw,300px)] overflow-hidden rounded-2xl bg-white">
+        <AnimatePresence mode="wait">
+          <motion.div key={m.name} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+            {/* the same photo, blurred, fills the space beside a tall photo */}
+            <Image src={m.photo ?? REPRESENTATIVE_PHOTO} alt="" aria-hidden="true" fill sizes="(min-width: 1024px) 600px, 100vw" className="scale-110 object-cover opacity-50 blur-2xl" />
+            <Image src={m.photo ?? REPRESENTATIVE_PHOTO} alt={m.photo ? `Rajindra ${m.name} chiller` : "Rajindra laboratory chiller (representative photo)"} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-contain" />
+          </motion.div>
+        </AnimatePresence>
+        {!m.photo && <span className="absolute bottom-2 left-2 rounded-full bg-[#0a2540]/80 px-2.5 py-1 text-[11px] text-white">Representative photo</span>}
+      </div>
       <dl className="overflow-hidden rounded-2xl border border-white/12 bg-white/[.04]">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 border-b border-white/10 px-5 py-3.5 last:border-0">
@@ -57,6 +69,7 @@ export default function ModelPicker() {
           </div>
         ))}
       </dl>
+      </div>
     </div>
   );
 }

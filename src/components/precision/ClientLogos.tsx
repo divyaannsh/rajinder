@@ -2,12 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SHOW_SAMPLE_CONTENT, clientLogos, clientNames, unconfirmedClients, type ClientLogo } from "@/data/site";
+import { clientLogos, clientNames, type ClientLogo } from "@/data/site";
 
 /* Client logos on a slowly turning 3D cylinder: stacked rings that spin in alternate directions.
    Hover pauses it, drag spins it, the group buttons change which logos are on it.
-   With reduced motion it does not turn by itself (dragging still works).
-   ISRO, BARC etc. have no logo, so they are listed as text below, marked "To confirm" (demo only). */
+   With reduced motion it does not turn by itself (dragging still works). */
 
 const GROUPS: { key: ClientLogo["group"] | "all"; label: string }[] = [
   { key: "all", label: "All" },
@@ -181,12 +180,6 @@ export default function ClientLogos({ dark = false }: { dark?: boolean }) {
         {list.map((c) => <li key={c.key}>{c.name}</li>)}
       </ul>
 
-      {SHOW_SAMPLE_CONTENT && (g === "all" || g === "research") && (
-        <p className={`mt-2 flex flex-wrap items-center gap-2 text-sm ${dark ? "text-white/80" : "text-[#0a2540]"}`}>
-          <span className="rounded-full bg-[#fff1cc] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8a5a00]">To confirm</span>
-          {unconfirmedClients.join(" · ")}
-        </p>
-      )}
       <p className={`mt-4 text-xs ${dark ? "text-white/55" : "text-[#56636f]"}`}>Drag to turn. Logos from the Rajindra company brochure and public sources. Logos are trademarks of their owners; use on the website needs each organisation&apos;s permission.</p>
     </div>
   );
