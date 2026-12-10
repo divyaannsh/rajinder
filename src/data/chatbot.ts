@@ -176,7 +176,7 @@ const INTENTS: Intent[] = [
     }) },
   { id: "reviews", keys: ["review", "reviews", "testimonial", "testimonials", "feedback", "customer feedback", "client feedback", "customer review", "customer reviews", "appreciation", "appreciation letter", "performance certificate", "performance letter", "customer letter", "rating", "ratings", "satisfied customers", "happy customers"],
     reply: () => ({
-      text: testimonials.map((r) => `${r.org}, ${r.place} wrote to us (${r.received}) about the ${r.equipment} we supplied in ${r.supplied}:\n"${r.quote.split(". ").slice(-1)[0]}"\n— ${r.name}, ${r.role}`).join("\n\n"),
+      text: testimonials.map((r) => `${r.org}, ${r.place} wrote to us (${r.received}) about the ${r.equipment} we supplied in ${r.supplied}:\n"${r.quote.split(". ").slice(-1)[0]}"`).join("\n\n"),
       links: [{ label: "Read on the website", href: "/#reviews" }, { label: "Full reference list", href: "/installations/" }],
     }) },
   { id: "certs", keys: ["iso", "ce", "certified", "certificate", "certificates", "certification", "msme", "ukca", "ukaf", "udyam", "qro", "quality", "standard", "approved", "9001", "14001", "45001"],

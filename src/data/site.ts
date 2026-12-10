@@ -434,10 +434,10 @@ export const clientNames: { name: string; place?: string; logo: string; group: C
 // Not shown on the site (the company asked to remove them, 9 Dec 2026). Kept so the chatbot never claims them.
 export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry of Defence", "Ministry of Home Affairs"] as const;
 
-// Real customer letters, quoted word for word. Contact details (email, phone) and the
-// purchase order number are left out; "…" marks where the order number was.
+// Real customer letters, quoted word for word. Only the organisation is named: the writer's name,
+// designation, contact details and the purchase order number are left out ("…" marks the order number).
 export type Testimonial = {
-  quote: string; name: string; role: string; org: string; place: string; logo?: string;
+  quote: string; org: string; place: string; logo?: string;
   equipment: string; supplied: string; received: string;
 };
 export const testimonials: readonly Testimonial[] = [
@@ -445,8 +445,6 @@ export const testimonials: readonly Testimonial[] = [
     quote:
       "I am writing to express our appreciation for the performance of the 15 TR Water Cooled chiller supplied by your organization M/s Rajindra Air Conditioners … in July 2025. " +
       "Since its installation and commissioning, the unit has been operating reliably and consistently meeting our cooling requirements without any issues.",
-    name: "Surendra Babu M",
-    role: "DGM, TS-Avionics, Electronic Warfare & Avionics",
     org: "Bharat Electronics Limited",
     place: "Bengaluru",
     logo: "/images/clients/bel.png",

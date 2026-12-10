@@ -30,9 +30,8 @@ export default function Testimonials() {
           <motion.figure key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="mt-6 flex-1">
             <blockquote className="text-[clamp(1.2rem,2.1vw,1.65rem)] font-semibold leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
             <figcaption className="mt-8 border-t border-white/15 pt-6">
-              <b className="block text-lg text-white">{t.name}</b>
-              <span className="block text-white/70">{t.role}</span>
-              <span className="block text-white/70">{t.org}, {t.place}</span>
+              <b className="block text-lg text-white">{t.org}</b>
+              <span className="block text-white/70">{t.place}</span>
             </figcaption>
           </motion.figure>
         </AnimatePresence>
