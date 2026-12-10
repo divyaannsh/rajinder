@@ -4,7 +4,7 @@
 
 import {
   afterSales, certificateDocs, certifications, clientLogos, clientNames, company, downloads, faqs, founder, heritage,
-  industries, installs, labApplications, labReasons, models, products, registrations, specialities, unconfirmedClients,
+  industries, installs, labApplications, labReasons, models, products, registrations, specialities, testimonials, unconfirmedClients,
 } from "./site";
 
 export type BotLink = { label: string; href: string; external?: boolean };
@@ -92,7 +92,7 @@ const ALIAS: Record<string, string> = {
   "iit varanasi": "IIT (BHU) Varanasi", "du": "University of Delhi", "delhi university": "University of Delhi",
   "iocl": "Indian Oil R&D", "indian oil": "Indian Oil R&D", "iisc": "IISc Bengaluru", "iiser": "IISER Mohali",
   "sun pharmaceutical": "Sun Pharma", "maruti": "Maruti Suzuki Gurugram", "sail": "SAIL Durgapur", "gsi": "Geological Survey of India",
-  "npl": "National Physical Laboratory", "jsw": "", "beml": "BEML KGF", "hal": "HAL Bengaluru", "bharat heavy electricals": "BHEL", "bel": "BEL Bengaluru",
+  "npl": "National Physical Laboratory", "jsw": "", "beml": "BEML KGF", "hal": "HAL Bengaluru", "bharat heavy electricals": "BHEL", "bel": "BEL Bengaluru", "bharat electronics": "BEL Bengaluru",
   "drdo": "DRDO", "jubilant": "Jubilant Generics", "ambuja": "Ambuja Cements", "arcelormittal": "ArcelorMittal Nippon Steel India",
   "imtech": "CSIR-IMTECH", "cbri": "CBRI Roorkee", "nii": "National Institute of Immunology", "thapar": "Thapar Institute of Engineering & Technology",
   "shiv nadar": "Shiv Nadar University", "jspl": "JSPL", "nuvoco": "Nuvoco Vistas Corp.", "ipca": "IPCA Pharma", "mkci": "Mitsui Kinzoku",
@@ -173,6 +173,11 @@ const INTENTS: Intent[] = [
         `Since ${heritage.since}, our chillers have gone to ${heritage.clients}+ clients across India, including DRDO labs, IITs, IISc, national laboratories, PSUs (HAL, BHEL, BEL, BEML, SAIL, Indian Oil) and pharma companies (Sun Pharma, Lupin, Glenmark, Torrent, Mankind).\n\n` +
         `Installations in: ${cities.slice(0, 14).join(", ")} and more.\nAsk me about a specific organisation, e.g. "IIT Roorkee".`,
       links: [{ label: "Full reference list", href: "/installations/" }],
+    }) },
+  { id: "reviews", keys: ["review", "reviews", "testimonial", "testimonials", "feedback", "customer feedback", "client feedback", "customer review", "customer reviews", "appreciation", "appreciation letter", "performance certificate", "performance letter", "customer letter", "rating", "ratings", "satisfied customers", "happy customers"],
+    reply: () => ({
+      text: testimonials.map((r) => `${r.org}, ${r.place} wrote to us (${r.received}) about the ${r.equipment} we supplied in ${r.supplied}:\n"${r.quote.split(". ").slice(-1)[0]}"\n— ${r.name}, ${r.role}`).join("\n\n"),
+      links: [{ label: "Read on the website", href: "/#reviews" }, { label: "Full reference list", href: "/installations/" }],
     }) },
   { id: "certs", keys: ["iso", "ce", "certified", "certificate", "certificates", "certification", "msme", "ukca", "ukaf", "udyam", "qro", "quality", "standard", "approved", "9001", "14001", "45001"],
     reply: () => ({

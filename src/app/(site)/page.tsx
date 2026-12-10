@@ -13,7 +13,7 @@ import InstallMap from "@/components/precision/InstallMap";
 import StabilityChart from "@/components/precision/StabilityChart";
 import Testimonials from "@/components/precision/Testimonials";
 import {
-  SHOW_SAMPLE_CONTENT, company, founder, govClients, heritage, industries, installs, labApplications, labReasons, procurement, products, steps,
+  company, founder, govClients, heritage, industries, installs, labApplications, labReasons, procurement, products, steps, testimonials,
 } from "@/data/site";
 
 export default function Home() {
@@ -91,9 +91,9 @@ export default function Home() {
           ))}
         </section>
 
-        {/* Reviews (sample in the demo) */}
-        {SHOW_SAMPLE_CONTENT && (
-          <section className="container-x pb-[clamp(72px,10vw,140px)] pt-[clamp(32px,5vw,64px)]">
+        {/* Customer letters (site.ts → testimonials) */}
+        {testimonials.length > 0 && (
+          <section id="reviews" className="container-x scroll-mt-24 pb-[clamp(72px,10vw,140px)] pt-[clamp(32px,5vw,64px)]">
             <Rise><p className="text-sm font-semibold uppercase tracking-[.24em] text-frost">Nearly there · 12 °C</p></Rise>
             <Rise delay={0.1}><h2 className="mb-12 mt-4 max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[1]">Running in labs and plants every day.</h2></Rise>
             <Testimonials />

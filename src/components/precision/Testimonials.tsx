@@ -1,56 +1,69 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
-import { SHOW_SAMPLE_CONTENT, sampleTestimonials } from "@/data/site";
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Mail, Quote } from "lucide-react";
+import { testimonials } from "@/data/site";
 
-/* Testimonial carousel. In the demo it shows SAMPLE reviews, each badged "Sample";
-   with SHOW_SAMPLE_CONTENT = false the section does not render until real reviews are added. */
+/* Real customer letters (site.ts → testimonials). One letter shows on its own;
+   with more than one, arrows appear to move between them. Renders nothing when the list is empty. */
 
 const INK = "#0a2540", CYAN = "#678fd5"; // secondary blue reads on the dark card
 
 export default function Testimonials() {
-  const reduce = useReducedMotion();
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const n = sampleTestimonials.length;
-  useEffect(() => {
-    if (reduce || paused) return;
-    const t = setTimeout(() => setI((x) => (x + 1) % n), 6500);
-    return () => clearTimeout(t);
-  }, [i, paused, reduce, n]);
-  if (!SHOW_SAMPLE_CONTENT) return null;
-  const t = sampleTestimonials[i];
-  const side = [sampleTestimonials[(i + 1) % n], sampleTestimonials[(i + 2) % n]];
+  const n = testimonials.length;
+  if (!n) return null;
+  const t = testimonials[i];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.4fr_.6fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="relative flex min-h-[340px] flex-col overflow-hidden rounded-3xl p-8 text-white md:p-12" style={{ background: INK }}>
-        <Quote className="size-12" style={{ color: CYAN }} aria-hidden="true" />
-        <span className="absolute right-6 top-6 rounded-full bg-[#fff1cc] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#8a5a00]">Sample review</span>
+    <div className="grid gap-6 lg:grid-cols-[1.4fr_.6fr]">
+      <div className="relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-8 text-white md:p-12" style={{ background: INK }}>
+        <div className="flex items-start justify-between gap-4">
+          <Quote className="size-12 shrink-0" style={{ color: CYAN }} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white/80">
+            <Mail className="size-3.5" aria-hidden="true" /> Appreciation letter
+          </span>
+        </div>
         <AnimatePresence mode="wait">
           <motion.figure key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="mt-6 flex-1">
-            <blockquote className="text-[clamp(1.3rem,2.4vw,1.9rem)] font-semibold leading-snug">{t.quote}</blockquote>
-            <figcaption className="mt-8 text-white/70"><b className="text-white">{t.role}</b> · {t.org}</figcaption>
+            <blockquote className="text-[clamp(1.2rem,2.1vw,1.65rem)] font-semibold leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className="mt-8 border-t border-white/15 pt-6">
+              <b className="block text-lg text-white">{t.name}</b>
+              <span className="block text-white/70">{t.role}</span>
+              <span className="block text-white/70">{t.org}, {t.place}</span>
+            </figcaption>
           </motion.figure>
         </AnimatePresence>
-        <div className="mt-8 flex items-center gap-4">
-          <button type="button" onClick={() => setI((i - 1 + n) % n)} aria-label="Previous review" className="grid size-11 place-items-center rounded-full border border-white/25 hover:bg-white/10"><ArrowLeft className="size-5" /></button>
-          <button type="button" onClick={() => setI((i + 1) % n)} aria-label="Next review" className="grid size-11 place-items-center rounded-full bg-white hover:bg-white/90" style={{ color: INK }}><ArrowRight className="size-5" /></button>
-          <div className="ml-2 flex gap-1.5" aria-hidden="true">
-            {sampleTestimonials.map((_, k) => <span key={k} className="h-1.5 rounded-full transition-all" style={{ width: k === i ? 28 : 8, background: k === i ? CYAN : "rgba(255,255,255,.3)" }} />)}
+        {n > 1 && (
+          <div className="mt-8 flex items-center gap-4">
+            <button type="button" onClick={() => setI((i - 1 + n) % n)} aria-label="Previous letter" className="grid size-11 place-items-center rounded-full border border-white/25 hover:bg-white/10"><ArrowLeft className="size-5" /></button>
+            <button type="button" onClick={() => setI((i + 1) % n)} aria-label="Next letter" className="grid size-11 place-items-center rounded-full bg-white hover:bg-white/90" style={{ color: INK }}><ArrowRight className="size-5" /></button>
           </div>
-        </div>
+        )}
       </div>
-      <div className="hidden flex-col gap-4 lg:flex">
-        {side.map((s, k) => (
-          <button key={`${i}-${k}`} type="button" onClick={() => setI((i + 1 + k) % n)} className="flex-1 rounded-3xl border border-[#dfe5ee] bg-white p-6 text-left transition hover:border-[#234982]">
-            <p className="line-clamp-4 text-[#4c5966]">&ldquo;{s.quote}&rdquo;</p>
-            <p className="mt-4 text-sm"><b>{s.role}</b> · <span className="text-[#56636f]">{s.org}</span></p>
-          </button>
-        ))}
-      </div>
+
+      <aside className="flex flex-col rounded-3xl border border-[#dfe5ee] bg-white p-6 text-[#0a2540] md:p-8" aria-label="About this order">
+        {t.logo && (
+          <div className="keep-white mb-6 flex h-24 items-center justify-center rounded-2xl border border-[#dfe5ee] bg-white px-6">
+            <Image src={t.logo} alt={t.org} width={480} height={128} className="h-12 w-auto object-contain" />
+          </div>
+        )}
+        <dl className="grid gap-5">
+          {[
+            ["Customer", `${t.org}, ${t.place}`],
+            ["Equipment", t.equipment],
+            ["Supplied", t.supplied],
+            ["Letter received", t.received],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-xs font-semibold uppercase tracking-[.16em] text-[#56636f]">{k}</dt>
+              <dd className="mt-1 text-lg font-semibold leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
     </div>
   );
 }

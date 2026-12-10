@@ -285,6 +285,7 @@ export const installs: { org: string; place: string; use: string; sector: Sector
   { org: "National Institute of Immunology", place: "New Delhi", use: "18 kW X-ray generator (Rigaku)", sector: "national" },
   { org: "Geological Survey of India", place: "Jaipur", use: "X-ray spectrometer", sector: "national" },
   { org: "Geological Survey of India", place: "Lucknow", use: "4 kW XRF (PANalytical)", sector: "national" },
+  { org: "BEL, Electronic Warfare & Avionics", place: "Bengaluru", use: "15 TR water-cooled chiller", sector: "psu" }, // BEL appreciation letter, 10 Dec 2026
   { org: "Indian Oil Corporation R&D", place: "Faridabad", use: "Mass spectrometer (Waters)", sector: "psu" },
   { org: "Indian Oil Corporation R&D", place: "Faridabad", use: "XRD (PANalytical)", sector: "psu" },
   { org: "SAIL Durgapur", place: "Durgapur", use: "4 kW XRF (Thermo Fisher)", sector: "psu" },
@@ -362,11 +363,6 @@ export const downloads = [
 ] as const;
 export const specSheet = (model: string) => `/downloads/spec-${model.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/-+$/, "")}.pdf`;
 
-/* ───────── Demo content: set to false before launch ─────────
-   true  → sample testimonials are shown (marked "Sample")
-   false → only confirmed content renders */
-export const SHOW_SAMPLE_CONTENT = true;
-
 export type ClientLogo = { file: string; name: string; group: "research" | "academic" | "psu" | "industry" };
 // Logos as printed in the company brochure ("Our Valuable Clients"). Permission needed before launch.
 export const clientLogos: ClientLogo[] = [
@@ -438,12 +434,24 @@ export const clientNames: { name: string; place?: string; logo: string; group: C
 // Not shown on the site (the company asked to remove them, 9 Dec 2026). Kept so the chatbot never claims them.
 export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry of Defence", "Ministry of Home Affairs"] as const;
 
-// SAMPLE reviews for the demo only. Not real quotes: replace with real reviews (with permission) before launch.
-export const sampleTestimonials = [
-  { quote: "Our X-ray generator runs long sessions every day. Since the chiller went in, the water temperature has stayed steady and we have not lost a measurement to cooling.", role: "Lab manager", org: "X-ray diffraction facility, central research institute" },
-  { quote: "They sized the unit to our instrument's heat load, installed it themselves and walked our staff through the controls. Simple to run.", role: "Faculty in-charge", org: "Physics department, technical institute" },
-  { quote: "When a pump gave trouble, their engineer was on site the next day. That response matters more to us than the price.", role: "Maintenance head", org: "Steel plant laboratory" },
-  { quote: "We replaced tap-water cooling with their recirculating chiller. Water use dropped and the instrument is more stable.", role: "Senior scientist", org: "Pharmaceutical R&D centre" },
-  { quote: "The documentation was complete for our purchase file — test report, warranty and specifications — which made approval quick.", role: "Purchase officer", org: "Government research laboratory" },
-  { quote: "Built to our capacity, delivered on time, and it has run through two summers without a breakdown.", role: "Plant engineer", org: "Injection moulding unit" },
-] as const;
+// Real customer letters, quoted word for word. Contact details (email, phone) and the
+// purchase order number are left out; "…" marks where the order number was.
+export type Testimonial = {
+  quote: string; name: string; role: string; org: string; place: string; logo?: string;
+  equipment: string; supplied: string; received: string;
+};
+export const testimonials: readonly Testimonial[] = [
+  {
+    quote:
+      "I am writing to express our appreciation for the performance of the 15 TR Water Cooled chiller supplied by your organization M/s Rajindra Air Conditioners … in July 2025. " +
+      "Since its installation and commissioning, the unit has been operating reliably and consistently meeting our cooling requirements without any issues.",
+    name: "Surendra Babu M",
+    role: "DGM, TS-Avionics, Electronic Warfare & Avionics",
+    org: "Bharat Electronics Limited",
+    place: "Bengaluru",
+    logo: "/images/clients/bel.png",
+    equipment: "15 TR water-cooled chiller",
+    supplied: "July 2025",
+    received: "10 Dec 2026, by email",
+  },
+];

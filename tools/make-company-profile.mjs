@@ -1,7 +1,7 @@
 // Builds the company profile PDF from the website's own data (src/data/site.ts) and photos.
 // Usage: node tools/make-company-profile.mjs        (needs Google Chrome; Node 23.6+ reads site.ts directly)
 // Output: public/downloads/rajindra-company-profile.pdf
-// Sample testimonials and unconfirmed clients are never included.
+// Unconfirmed clients are never included.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
