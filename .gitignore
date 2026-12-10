@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# company stamps and signature (never commit; only the encrypted public/stamps.lock.json goes in)
+/private/

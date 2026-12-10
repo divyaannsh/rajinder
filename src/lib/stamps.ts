@@ -160,3 +160,26 @@ function keepStamp(img: ImageData) {
   const px1 = Math.min(W, (x1 + 1) * B + pad), py1 = Math.min(H, (y1 + 1) * B + pad);
   return { x: px0, y: py0, w: px1 - px0, h: py1 - py0 };
 }
+
+/* ───────── the company's own stamps, locked ─────────
+   public/stamps.lock.json holds the company stamps encrypted (AES-256-GCM, key from a password via
+   PBKDF2-SHA256; made by tools/lock-stamps.mjs). The file is public but useless without the password.
+   Unlocked once on a computer, the stamps are kept in that browser like an uploaded stamp. */
+
+export const COMPANY_PREFIX = "co-";
+export const normalizePassword = (p: string) => p.toUpperCase().replace(/[\s-]+/g, "");
+
+export async function unlockCompanyStamps(password: string): Promise<Stamp[]> {
+  const res = await fetch("/stamps.lock.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("missing");
+  const lock: { iter: number; salt: string; iv: string; data: string } = await res.json();
+  const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normalizePassword(password)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(lock.salt), iterations: lock.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  try {
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(lock.iv) }, key, bytes(lock.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch {
+    throw new Error("wrong-password");
+  }
+}
