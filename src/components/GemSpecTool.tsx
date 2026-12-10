@@ -3,8 +3,11 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Check, FilePlus2, Plus, Printer, Save, Trash2, Upload } from "lucide-react";
-import { REPRESENTATIVE_PHOTO, certificateDocs, company, models, registrations } from "@/data/site";
+import { REPRESENTATIVE_PHOTO, models, registrations } from "@/data/site";
 import { COMPLIANCE, SECTIONS, applyTender, modelValue, needsCheck, newSheet, parseTender, rowId, type GemRow, type GemSheet } from "@/data/gem";
+import { DocFooter, PRINT_CSS, Signatory, ToolNav, longDate } from "@/components/docs/DocParts";
+import { StampPicker, useStamps } from "@/components/docs/StampPicker";
+import { DEFAULT_STAMP_MM, pickStamp, type Stamp } from "@/lib/stamps";
 
 /* GeM spec sheet maker. Paste a tender's specification (or edit the fields) and the sheet on the
    right follows it; Print saves it as a PDF to upload with the bid. Everything stays in this browser:
@@ -23,6 +26,7 @@ export default function GemSpecTool() {
   const [paste, setPaste] = useState("");
   const [note, setNote] = useState("");
   const [ready, setReady] = useState(false);
+  const [stamps, setStamps] = useStamps();
 
   // load once, then keep the sheet being edited saved
   useEffect(() => {
@@ -79,12 +83,13 @@ export default function GemSpecTool() {
 
   return (
     <div className="min-h-screen bg-ice print:bg-white">
-      <style>{"@page{size:A4;margin:12mm 0}@media print{html,body{background:#fff}}"}</style>
+      <style>{PRINT_CSS}</style>
       <div className="mx-auto grid max-w-[1500px] gap-6 p-4 lg:grid-cols-[minmax(0,560px)_1fr] lg:p-6 print:block print:p-0">
 
         {/* ───────── editor ───────── */}
         <div className="space-y-5 print:hidden">
           <header>
+            <ToolNav here="gem" />
             <h1 className="text-2xl font-extrabold text-ink">GeM spec sheet maker</h1>
             <p className="mt-1 text-sm text-steel">Paste the tender&apos;s specification, check the yellow rows, then print or save as PDF. Your sheets stay in this browser only.</p>
           </header>
@@ -165,6 +170,8 @@ export default function GemSpecTool() {
             })}
           </section>
 
+          <StampPicker stamps={stamps} setStamps={setStamps} stampId={sheet.stampId} stampMm={sheet.stampMm} onChange={set} />
+
           <section className="sticky bottom-0 -mx-4 flex flex-wrap gap-2 border-t border-line bg-ice/95 px-4 py-3 backdrop-blur lg:mx-0 lg:rounded-2xl lg:border">
             <button type="button" onClick={print} className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white"><Printer className="size-4" aria-hidden="true" />Print / save PDF</button>
             <button type="button" onClick={save} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink"><Save className="size-4" aria-hidden="true" />Save tender</button>
@@ -193,7 +200,7 @@ export default function GemSpecTool() {
         {/* ───────── the sheet ───────── */}
         <div className="overflow-x-auto lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto print:static print:max-h-none print:overflow-visible">
           <div className="origin-top-left [zoom:.62] sm:[zoom:.8] xl:[zoom:.9] print:[zoom:1]">
-            <Sheet sheet={sheet} photo={model.photo} sections={sections} />
+            <Sheet sheet={sheet} photo={model.photo} sections={sections} stamp={pickStamp(stamps, sheet.stampId)} />
           </div>
         </div>
       </div>
@@ -201,10 +208,9 @@ export default function GemSpecTool() {
   );
 }
 
-function Sheet({ sheet, photo, sections }: { sheet: GemSheet; photo?: string; sections: string[] }) {
+function Sheet({ sheet, photo, sections, stamp }: { sheet: GemSheet; photo?: string; sections: string[]; stamp?: Stamp }) {
   const t = sheet.showTender;
-  const date = sheet.date ? new Date(sheet.date + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "";
-  const iso = certificateDocs.filter((c) => c.title.startsWith("ISO")).map((c) => c.title).join(" · ");
+  const date = longDate(sheet.date);
   return (
     <article className="mx-auto flex min-h-[297mm] w-[210mm] flex-col bg-white px-[14mm] py-[12mm] text-[#0a1a3f] shadow-[0_20px_60px_-30px_rgba(10,26,63,.45)] print:min-h-[273mm] print:py-0 print:shadow-none">
       <header className="flex items-center justify-between border-b-2 border-[#234982] pb-[4mm]">
@@ -265,18 +271,9 @@ function Sheet({ sheet, photo, sections }: { sheet: GemSheet; photo?: string; se
       <div className="mt-auto break-inside-avoid pt-[8mm]">
         <div className="flex items-end justify-between gap-[8mm]">
           <p className="max-w-[110mm] text-[7.5pt] leading-snug text-[#8a94a8]">Specifications as offered for the bid above; the product is supplied, installed and commissioned as per the bid terms. Custom capacities built to order.</p>
-          <div className="w-[60mm] text-center text-[8.5pt]">
-            <div className="h-[16mm]" />
-            <div className="border-t border-[#0a1a3f] pt-[1mm]">For {registrations.firmName}<br /><span className="text-[#4a5670]">Authorised signatory (sign &amp; stamp)</span></div>
-          </div>
+          <Signatory stamp={stamp} mm={sheet.stampMm ?? DEFAULT_STAMP_MM} />
         </div>
-        <footer className="mt-[5mm] border-t border-[#d9e1ee] pt-[3mm] text-[7.5pt] leading-[1.6] text-[#4a5670]">
-          <div><b className="text-[#0a1a3f]">{registrations.firmName}</b> · Manufacturer since 1997 · {iso} · CE · UKCA</div>
-          <div>Works: {company.factory}</div>
-          <div>Office: {company.office}</div>
-          <div>GSTIN {registrations.gstin.map((g) => `${g.value} (${g.state})`).join(", ")} · Udyam {registrations.udyam} · GeM seller ID {registrations.gemSellerId}</div>
-          <div>{company.phoneDisplay} · {company.email}</div>
-        </footer>
+        <DocFooter />
       </div>
     </article>
   );

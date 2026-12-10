@@ -22,6 +22,8 @@ export type GemSheet = {
   date: string; // yyyy-mm-dd
   showTender: boolean;
   rows: GemRow[];
+  stampId?: string; // stamp kept in this browser (src/lib/stamps.ts); unset = the first one
+  stampMm?: number;
 };
 
 export const SECTIONS = {
