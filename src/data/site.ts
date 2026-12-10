@@ -438,7 +438,7 @@ export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry
 // designation, contact details and the purchase order number are left out ("…" marks the order number).
 export type Testimonial = {
   quote: string; org: string; place: string; logo?: string;
-  equipment: string; supplied: string; received: string;
+  equipment: string; supplied: string;
 };
 export const testimonials: readonly Testimonial[] = [
   {
@@ -450,6 +450,5 @@ export const testimonials: readonly Testimonial[] = [
     logo: "/images/clients/bel.png",
     equipment: "15 TR water-cooled chiller",
     supplied: "July 2025",
-    received: "10 Dec 2026, by email",
   },
 ];

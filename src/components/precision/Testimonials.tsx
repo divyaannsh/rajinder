@@ -54,7 +54,6 @@ export default function Testimonials() {
             ["Customer", `${t.org}, ${t.place}`],
             ["Equipment", t.equipment],
             ["Supplied", t.supplied],
-            ["Letter received", t.received],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="text-xs font-semibold uppercase tracking-[.16em] text-[#56636f]">{k}</dt>
