@@ -11,7 +11,7 @@ export const company = {
   email: "info@rajindrachiller.co.in",
   whatsapp: "https://wa.me/919266663822?text=Hi%2C%20I%20am%20interested%20in%20your%20chillers.",
   hours: "Mon – Sat, 10:00 – 18:30",
-  office: "F-45, Jor Bagh Rd, Block G, BK Dutt Colony, New Delhi, Delhi 110003",
+  office: "F-45, Jor Bagh Rd, Block F, BK Dutt Colony, New Delhi, Delhi 110003",
   factory:
     "Plot no 487, Udyog Kendra 2, UPSIDC Site A, Ecotech III, Greater Noida, Habibpur, Uttar Pradesh 201306",
   // The full street address makes Google pick a "Plot No.487" in West Delhi; the estate name pins the factory.

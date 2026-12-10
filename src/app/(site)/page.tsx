@@ -52,7 +52,7 @@ export default function Home() {
           <Rise delay={0.3} className="relative mx-auto w-full max-w-[480px]">
             <div className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle,rgba(103,143,213,.45),transparent_65%)] blur-2xl" />
             <div className="animate-float rounded-[40px] bg-white p-6 shadow-[0_60px_120px_-40px_rgba(0,0,0,.7)]">
-              <Image src="/images/models/1.0-t.webp" alt="Rajindra 1 ton water chiller, three views" width={1400} height={935} priority className="aspect-[4/3] w-full object-contain" />
+              <Image src="/images/models/1.0-t.webp" alt="Rajindra 1 ton water chiller, front and side" width={1320} height={916} priority className="aspect-[4/3] w-full object-contain" />
             </div>
             <div className="absolute -bottom-6 -left-4 rounded-2xl border border-white/15 bg-ink/90 px-5 py-4 backdrop-blur sm:-left-10">
               <p className="text-xs uppercase tracking-[.18em] text-white/55">Temperature stability</p>
