@@ -160,12 +160,12 @@ export const registrations = {
   isoValidTo: "24 March 2028",
 };
 
-// Scanned certificates, shown as cards on the Government & PSU page (image only, no PDF download).
+// Certificates held, listed by name on the Government & PSU page (no scans or PDFs on the site).
 export const certificateDocs = [
-  { title: "ISO 9001:2015", subtitle: "Quality management system", number: "UQ-2025032529", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-9001-2015.webp" },
-  { title: "ISO 14001:2015", subtitle: "Environmental management system", number: "UQ-2025032530", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-14001-2015.webp" },
-  { title: "ISO 45001:2018", subtitle: "Occupational health & safety", number: "UQ-2025032531", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-45001-2018.webp" },
-  { title: "Udyam (MSME) registration", subtitle: "Micro enterprise · Manufacturing", number: registrations.udyam, meta: "Registered 28 Sep 2020", image: "/images/certs/udyam-registration.webp" },
+  { title: "ISO 9001:2015", subtitle: "Quality management system", number: "UQ-2025032529", meta: `Valid to ${registrations.isoValidTo}` },
+  { title: "ISO 14001:2015", subtitle: "Environmental management system", number: "UQ-2025032530", meta: `Valid to ${registrations.isoValidTo}` },
+  { title: "ISO 45001:2018", subtitle: "Occupational health & safety", number: "UQ-2025032531", meta: `Valid to ${registrations.isoValidTo}` },
+  { title: "Udyam (MSME) registration", subtitle: "Micro enterprise · Manufacturing", number: registrations.udyam, meta: "Registered 28 Sep 2020" },
 ] as const;
 
 export const faqs = [

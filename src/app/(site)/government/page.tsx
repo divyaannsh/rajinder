@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download, FileText } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download, FileText } from "lucide-react";
 import { CtaBand, PageHero, SectionHeading } from "@/components/Blocks";
 import GovClients from "@/components/GovClients";
 import { Reveal } from "@/components/Motion";
@@ -62,15 +61,11 @@ export default function Government() {
           <SectionHeading eyebrow="Certifications" title="Certificates & registrations" intro="Rajindra Air Conditioners is ISO 9001, ISO 14001 and ISO 45001 certified, and registered as an MSME under Udyam." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {certificateDocs.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.05} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
-                <div className="keep-white aspect-[4/5] overflow-hidden border-b border-line bg-white">
-                  <Image src={c.image} alt={`${c.title} certificate of ${registrations.firmName}`} width={640} height={905} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover object-top" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
+              <Reveal key={c.title} delay={i * 0.05} className="flex items-start gap-4 rounded-3xl border border-line bg-white p-6">
+                <BadgeCheck className="size-7 shrink-0 text-brand" aria-hidden="true" />
+                <div>
                   <h3 className="font-display text-lg font-bold">{c.title}</h3>
                   <p className="text-sm text-steel">{c.subtitle}</p>
-                  <p className="mt-3 font-mono text-[13px] font-semibold">{c.number}</p>
-                  <p className="text-sm text-steel">{c.meta}</p>
                 </div>
               </Reveal>
             ))}
