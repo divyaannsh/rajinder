@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { modelSpecs, models } from "../src/data/site.ts";
+import { company, modelSpecs, models } from "../src/data/site.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, "public/downloads");
@@ -50,7 +50,7 @@ function sheet(m) {
   <footer>
     <div><b>Rajindra Air Conditioner</b> · Manufacturer since 1997 · CE · UKCA · ISO 9001 · MSME</div>
     <div>Works: Plot 487, Udyog Kendra-II, Ecotech-III, Greater Noida, U.P. · Office: F-45, B.K. Dutt Colony, Jor Bagh, New Delhi</div>
-    <div>+91-92666 63822 · info@rajindrachiller.co.in</div>
+    <div>${company.phoneDisplay} · ${company.email}</div>
     <div class="fine">Specifications subject to change without notice. Custom capacities built to order.</div>
   </footer>
 </section>`;

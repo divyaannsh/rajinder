@@ -15,8 +15,11 @@ const TYPES = [
 
 type Status = { state: "idle" | "sending" | "ok" | "error"; text?: string };
 
-// Posts to the company's existing submit.php (fields: name, email, phone, message). The enquiry
-// type, organisation and product are written into the message so submit.php needs no change.
+// Sends each enquiry to company.email through FormSubmit (formsubmit.co), which needs no server, so
+// the form works on a static host such as Vercel. The first enquiry ever sent makes FormSubmit email
+// an "Activate Form" link to that address; enquiries are delivered once it has been clicked.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${company.email}`;
+
 export default function ContactForm() {
   const params = useSearchParams();
   const [type, setType] = useState<string>("product");
@@ -40,17 +43,25 @@ export default function ContactForm() {
     const label = TYPES.find((x) => x.key === type)?.label ?? "Enquiry";
     const org = String(fd.get("organisation") || "").trim();
     const prod = products.find((x) => x.slug === product)?.name;
-    const head = [`[${label}]`, org && `Organisation: ${org}`, prod && `Product: ${prod}`].filter(Boolean).join(" · ");
-    const body = new FormData();
-    body.set("name", String(fd.get("name") || ""));
-    body.set("email", String(fd.get("email") || ""));
-    body.set("phone", String(fd.get("phone") || ""));
-    body.set("message", `${head}\n${String(fd.get("message") || "")}`);
+    const name = String(fd.get("name") || "").trim();
+    const body = {
+      name,
+      phone: String(fd.get("phone") || ""),
+      email: String(fd.get("email") || ""), // FormSubmit sets it as the reply-to address
+      enquiry: label,
+      organisation: org || "-",
+      product: prod || "Not sure yet / other",
+      message: String(fd.get("message") || ""),
+      _subject: `Website enquiry: ${label}${prod ? ` - ${prod}` : ""} (${name})`,
+      _template: "table",
+      _honey: String(fd.get("_honey") || ""), // filled in only by spam bots; FormSubmit drops those
+    };
 
     setStatus({ state: "sending" });
     try {
-      const r = await fetch("/submit.php", { method: "POST", body });
-      if (!r.ok) throw new Error(String(r.status));
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || String(res.success) !== "true") throw new Error(res.message || String(r.status));
       setStatus({ state: "ok" });
       form.reset();
       setMessage("");
@@ -87,6 +98,8 @@ export default function ContactForm() {
           ))}
         </div>
       </fieldset>
+      {/* spam trap: hidden from people, filled in by bots */}
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold">Name<input className={input} name="name" autoComplete="name" required /></label>
         <label className="grid gap-2 text-sm font-semibold">Organisation <span className="sr-only">(optional)</span><input className={input} name="organisation" autoComplete="organization" placeholder="Company, department or PSU" /></label>

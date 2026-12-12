@@ -71,6 +71,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </Reveal>
       </section>
 
+      {p.photos?.length ? (
+        <section className="container-x pb-[clamp(56px,7vw,96px)]">
+          <h2 className="mb-8 text-3xl font-extrabold">Photos</h2>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {[p.image, ...p.photos].map((src, i) => (
+              <Reveal key={src} delay={i * 0.05}>
+                <a href={src} target="_blank" rel="noopener" aria-label={`${p.name}, photo ${i + 1} (full size)`} className="keep-white group block aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-white">
+                  <Image src={src} alt={`${p.name}, photo ${i + 1}`} width={600} height={750} sizes="(min-width: 1240px) 380px, (min-width: 768px) 31vw, 46vw" className="h-full w-full object-contain p-3 transition duration-500 group-hover:scale-[1.04]" />
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="container-x pb-[clamp(72px,9vw,128px)]">
         <h2 className="mb-8 text-3xl font-extrabold">Other products</h2>
         <div className="grid gap-6 md:grid-cols-2">

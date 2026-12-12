@@ -116,7 +116,7 @@ export default function Home() {
 
       {/* Range */}
       <section className="container-x section-y">
-        <SectionHeading eyebrow="Our range" title="From a 1-ton lab chiller to a central plant" intro="Industrial water chillers for process and machine cooling, and recirculating chillers for laboratory instruments." />
+        <SectionHeading eyebrow="Our range" title="From lab chiller to process chiller" intro="Industrial water chillers for process and machine cooling, and recirculating chillers for laboratory instruments." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <Reveal className="lg:col-span-1">
             <Link href="/products/#models" className="group flex h-full flex-col overflow-hidden rounded-3xl bg-navy text-white">

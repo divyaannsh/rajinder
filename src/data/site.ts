@@ -8,7 +8,7 @@ export const company = {
   tagline: "Pure cooling solutions",
   phoneDisplay: "+91-92666 63822",
   phoneTel: "+919266663822",
-  email: "info@rajindrachiller.co.in",
+  email: "sales.rajindraaircon@gmail.com", // shown on the site and where contact-form enquiries are sent
   website: "https://www.rajindraairconditioners.com", // links, link previews, sitemap and the company profile use this
   whatsapp: "https://wa.me/919266663822?text=Hi%2C%20I%20am%20interested%20in%20your%20chillers.",
   hours: "Mon – Sat, 10:00 – 18:30",
@@ -41,6 +41,7 @@ export type Product = {
   short: string;
   description: string[];
   image: string;
+  photos?: string[]; // more photos of the product, shown on its page after the main one
   application: string;
   type: string;
   uses: string[];
@@ -71,20 +72,22 @@ export const products: Product[] = [
       "Rajindra Airconditioners offers advanced inverter chillers designed for energy-efficient and precise industrial cooling.",
       "Equipped with inverter-driven compressors, these chillers automatically adjust cooling capacity based on load demand, ensuring lower power consumption.",
     ],
-    image: "/images/models/1.0-t.webp", // the company's 1 ton inverter chiller
+    image: "/images/products/inverter-1.webp", // the company's 10 ton inverter chiller, cleaned-up photo
+    photos: ["/images/products/inverter-2.webp"],
     application: "Variable-load process cooling",
     type: "Inverter compressor",
     uses: ["Variable process loads", "Precision cooling", "Energy-conscious plants"],
   },
   {
     slug: "industrial-air-cooled-chiller",
-    name: "Industrial air-cooled chiller",
+    name: "Industrial chiller",
     short: "Rejects heat to ambient air, so no cooling tower is needed and water use drops.",
     description: [
       "Rajindra Airconditioners manufactures industrial air-cooled chillers designed for reliable and energy-efficient cooling in industrial and process applications.",
       "These chillers use ambient air for heat rejection, eliminating the need for cooling towers and reducing water usage.",
     ],
-    image: "/images/chiller-air-cooled.webp",
+    image: "/images/products/air-cooled-1.webp",
+    photos: ["/images/products/air-cooled-2.webp", "/images/products/air-cooled-3.webp"],
     application: "Industrial & process applications",
     type: "Air-cooled",
     uses: ["Sites without a cooling tower", "Water-scarce locations", "Indoor & outdoor installation"],

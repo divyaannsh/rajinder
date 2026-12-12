@@ -38,6 +38,10 @@ for how wide it is shown. Nothing is enlarged: an image can only be as sharp as 
 
     npm run build        # writes the static site to out/
 
-Upload the contents of `out/` to the existing hosting, next to the current `submit.php`.
-No Node server is needed. The contact form posts `name`, `email`, `phone` and `message` to
-`/submit.php`; the enquiry type, organisation and product are written into `message`.
+The site runs on Vercel, which builds every push to `main` of this repository; the address
+(`company.website` in `src/data/site.ts`) is www.rajindraairconditioners.com. `out/` is plain
+HTML/CSS/JS, so any static hosting works too. No Node server is needed.
+
+The contact form sends enquiries to `company.email` through FormSubmit (formsubmit.co), so it
+needs no server either. The first enquiry after the email address changes makes FormSubmit send
+an "Activate Form" link to that address; click it once and enquiries are delivered.
