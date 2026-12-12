@@ -117,8 +117,8 @@ export default function Home() {
       {/* Range */}
       <section className="container-x section-y">
         <SectionHeading eyebrow="Our range" title="From lab chiller to process chiller" intro="Industrial water chillers for process and machine cooling, and recirculating chillers for laboratory instruments." />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <Reveal className="lg:col-span-1">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="md:col-span-2 lg:col-span-1">
             <Link href="/products/#models" className="group flex h-full flex-col overflow-hidden rounded-3xl bg-navy text-white">
               <div className="h-[240px] overflow-hidden bg-white p-5"><Image src="/images/lab-chiller.webp" alt="Rajindra recirculating laboratory chiller" width={525} height={682} sizes="300px" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>
               <div className="flex flex-1 flex-col p-6">
@@ -129,7 +129,8 @@ export default function Home() {
               </div>
             </Link>
           </Reveal>
-          {products.map((p, i) => (
+          {/* the industrial water chiller card is left out of the home range (client's request, 12 Dec 2026) */}
+          {products.filter((p) => p.slug !== "industrial-water-chiller").map((p, i) => (
             <Reveal key={p.slug} delay={(i + 1) * 0.08}>
               <Link href={`/products/${p.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:border-brand hover:shadow-[0_30px_60px_-40px_rgba(35,73,130,.6)]">
                 <div className="h-[240px] overflow-hidden bg-white p-5"><Image src={p.image} alt={p.name} width={500} height={420} sizes="300px" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>

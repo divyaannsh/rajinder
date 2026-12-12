@@ -319,7 +319,7 @@ export const installs: { org: string; place: string; use: string; sector: Sector
 export type Model = { name: string; capacityW: number; flow?: string; pump?: string; tank?: string; weight?: string; supply?: string; photo?: string };
 export const models: readonly Model[] = [
   { name: "0.3-T", capacityW: 1055, photo: "/images/models/0.3-t.webp" },
-  { name: "0.5-T", capacityW: 1758 },
+  { name: "0.5-T", capacityW: 1758, photo: "/images/models/0.5-t.webp" },
   { name: "1.0-T", capacityW: 3500, flow: "3.5", pump: "SS", tank: "25 L", weight: "Above 50 kg", supply: "230 V, 50/60 Hz", photo: "/images/models/1.0-t.webp" },
   { name: "1.5-T", capacityW: 5276, photo: "/images/models/1.5-t.webp" },
   { name: "2.0-T", capacityW: 7034, flow: "6", pump: "Gun metal / SS", tank: "45 L", weight: "60–70 kg", supply: "440 V, 50/60 Hz" },
