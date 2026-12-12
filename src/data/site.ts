@@ -324,7 +324,7 @@ export const models: readonly Model[] = [
   { name: "1.5-T", capacityW: 5276, photo: "/images/models/1.5-t.webp" },
   { name: "2.0-T", capacityW: 7034, flow: "6", pump: "Gun metal / SS", tank: "45 L", weight: "60–70 kg", supply: "440 V, 50/60 Hz" },
   { name: "3.0-T", capacityW: 10551, flow: "8", pump: "Gun metal / SS", tank: "75 L", weight: "80 kg", supply: "440 V, 50/60 Hz", photo: "/images/models/3.0-t.webp" },
-  { name: "RAC 5.0-T", capacityW: 18000, flow: "50", pump: "Centrifugal", tank: "75 L", weight: "150 kg", supply: "440 V, 50/60 Hz" },
+  { name: "RAC 5.0-T", capacityW: 18000, flow: "50", pump: "Centrifugal", tank: "75 L", weight: "150 kg", supply: "440 V, 50/60 Hz", photo: "/images/models/rac-5.0-t.webp" },
   { name: "10.0-T", capacityW: 35169, flow: "30", pump: "Gun metal / SS", tank: "100 L", weight: "450 kg", supply: "440 V, 50/60 Hz", photo: "/images/models/10.0-t.webp" },
 ];
 
