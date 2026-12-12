@@ -30,7 +30,7 @@ export default function Products() {
           <Reveal key={p.slug}>
             <article id={p.slug} className="grid scroll-mt-28 overflow-hidden rounded-[32px] border border-line bg-white md:grid-cols-2">
               <div className={`keep-white grid place-items-center bg-[radial-gradient(70%_70%_at_50%_45%,#eef3fb,#fff)] p-10 ${i % 2 ? "md:order-2" : ""}`}>
-                <Tilt max={8} className="w-full"><Image src={p.image} alt={p.name} width={640} height={560} className="h-[320px] w-full object-contain" /></Tilt>
+                <Tilt max={8} className="w-full"><Image src={p.image} alt={p.name} width={640} height={560} sizes="(min-width: 768px) 510px, 90vw" className="h-[320px] w-full object-contain" /></Tilt>
               </div>
               <div className="flex flex-col justify-center p-[clamp(24px,4vw,56px)]">
                 <p className="text-[12px] font-semibold uppercase tracking-[.16em] text-brand">Best seller · {p.type}</p>
@@ -62,7 +62,7 @@ export default function Products() {
           {gallery.map((g, i) => (
             <Reveal key={g.src} delay={(i % 6) * 0.04}>
               <a href={g.src} target="_blank" rel="noopener" className="keep-white group block aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-white" aria-label={`${g.alt} (full size)`}>
-                <Image src={g.src} alt={g.alt} width={600} height={750} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                <Image src={g.src} alt={g.alt} width={600} height={750} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 70vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
               </a>
             </Reveal>
           ))}

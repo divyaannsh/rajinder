@@ -88,8 +88,8 @@ export function HeroSlides({ slides, interval = 6500 }: { slides: Slide[]; inter
 }
 
 /* ───────────── Image that wipes open when it scrolls in, then drifts with scroll ───────────── */
-export function RevealImage({ src, alt, className = "", imgClassName = "", width, height, contain = false, priority = false }: {
-  src: string; alt: string; className?: string; imgClassName?: string; width: number; height: number; contain?: boolean; priority?: boolean;
+export function RevealImage({ src, alt, className = "", imgClassName = "", width, height, sizes, contain = false, priority = false }: {
+  src: string; alt: string; className?: string; imgClassName?: string; width: number; height: number; sizes?: string; contain?: boolean; priority?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -105,7 +105,7 @@ export function RevealImage({ src, alt, className = "", imgClassName = "", width
       transition={{ duration: 1.1, ease: EASE }}
     >
       <motion.div style={reduce ? undefined : { y, scale: contain ? 1 : 1.16 }} className="h-full w-full">
-        <Image src={src} alt={alt} width={width} height={height} priority={priority} className={`h-full w-full ${contain ? "object-contain" : "object-cover"} ${imgClassName}`} />
+        <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className={`h-full w-full ${contain ? "object-contain" : "object-cover"} ${imgClassName}`} />
       </motion.div>
     </motion.div>
   );
@@ -258,7 +258,8 @@ export function KenBurns({ src, className = "" }: { src: string; className?: str
   const reduce = useReducedMotion();
   return (
     <motion.div className={`absolute inset-0 ${className}`} initial={reduce ? false : { scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 9, ease: "easeOut" }}>
-      <Image src={src} alt="" fill priority sizes="100vw" className="object-cover" />
+      {/* on phones the header is taller than the photo is wide for, so the photo is drawn about 2.2 screens wide */}
+      <Image src={src} alt="" fill priority sizes="(max-width: 767px) 225vw, 100vw" className="object-cover" />
     </motion.div>
   );
 }

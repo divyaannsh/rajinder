@@ -33,13 +33,13 @@ export default function About() {
           </Reveal>
         </div>
         <Reveal delay={0.1} className="keep-white rounded-[32px] border border-line bg-[radial-gradient(70%_70%_at_50%_45%,#eef3fb,#fff)] p-8">
-          <Tilt max={8}><Image src="/images/chiller-portable.webp" alt="Rajindra industrial water chiller" width={1100} height={733} className="w-full object-contain" /></Tilt>
+          <Tilt max={8}><Image src="/images/chiller-portable.webp" alt="Rajindra industrial water chiller" width={1100} height={733} sizes="(min-width: 1024px) 440px, 90vw" className="w-full object-contain" /></Tilt>
         </Reveal>
       </section>
 
       <section className="section-y bg-ice">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <RevealImage src="/images/hero-plant.webp" alt="Rajindra chillers at an industrial plant" width={1600} height={1066} className="h-[420px] rounded-[32px]" />
+          <RevealImage src="/images/hero-plant.webp" alt="Rajindra chillers at an industrial plant" width={1600} height={1066} sizes="(min-width: 1024px) 650px, 100vw" className="h-[420px] rounded-[32px]" />
           <div>
             <SectionHeading eyebrow="Infrastructure & quality" title="Made and tested in our Greater Noida factory" intro="Every chiller and air conditioning system is designed and built in-house at UPSIDC Site A, Ecotech III, Greater Noida, giving complete control over design, quality, and performance." />
             <Reveal>
@@ -69,7 +69,7 @@ export default function About() {
 
       <section className="section-y bg-ink text-white">
         <div className="container-x grid items-center gap-12 md:grid-cols-[340px_1fr]">
-          <RevealImage src={founder.photo} alt={`${founder.name}, ${founder.role}`} width={600} height={759} className="aspect-[4/5] w-full rounded-3xl" />
+          <RevealImage src={founder.photo} alt={`${founder.name}, ${founder.role}`} width={600} height={759} sizes="(min-width: 768px) 400px, 100vw" className="aspect-[4/5] w-full rounded-3xl" />
           <Reveal delay={0.1}>
             <p className="text-sm font-semibold uppercase tracking-[.16em] text-sky">{founder.role}</p>
             <h2 className="mt-2 text-4xl font-extrabold">{founder.name}</h2>

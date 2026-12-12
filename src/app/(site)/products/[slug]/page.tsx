@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </Reveal>
           <Reveal delay={0.1} className="keep-white rounded-[32px] bg-white p-8 shadow-[0_50px_100px_-60px_rgba(31,79,216,.7)]">
-            <Tilt max={8}><Image src={p.image} alt={p.name} width={720} height={620} priority className="h-[360px] w-full object-contain md:h-[440px]" /></Tilt>
+            <Tilt max={8}><Image src={p.image} alt={p.name} width={720} height={620} priority sizes="(min-width: 1024px) 500px, 90vw" className="h-[360px] w-full object-contain md:h-[440px]" /></Tilt>
           </Reveal>
         </div>
       </section>

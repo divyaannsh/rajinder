@@ -52,7 +52,7 @@ export default function Home() {
           <Rise delay={0.3} className="relative mx-auto w-full max-w-[480px]">
             <div className="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle,rgba(103,143,213,.45),transparent_65%)] blur-2xl" />
             <div className="animate-float rounded-[40px] bg-white p-6 shadow-[0_60px_120px_-40px_rgba(0,0,0,.7)]">
-              <Image src="/images/models/1.0-t.webp" alt="Rajindra 1 ton water chiller, front and side" width={1320} height={916} priority className="aspect-[4/3] w-full object-contain" />
+              <Image src="/images/models/1.0-t.webp" alt="Rajindra 1 ton water chiller, front and side" width={1320} height={916} priority sizes="(min-width: 560px) 432px, 80vw" className="aspect-[4/3] w-full object-contain" />
             </div>
             <div className="absolute -bottom-6 -left-4 rounded-2xl border border-white/15 bg-ink/90 px-5 py-4 backdrop-blur sm:-left-10">
               <p className="text-xs uppercase tracking-[.18em] text-white/55">Temperature stability</p>
@@ -120,7 +120,7 @@ export default function Home() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <Reveal className="lg:col-span-1">
             <Link href="/products/#models" className="group flex h-full flex-col overflow-hidden rounded-3xl bg-navy text-white">
-              <div className="h-[240px] overflow-hidden bg-white p-5"><Image src="/images/lab-chiller.webp" alt="Rajindra recirculating laboratory chiller" width={525} height={682} className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>
+              <div className="h-[240px] overflow-hidden bg-white p-5"><Image src="/images/lab-chiller.webp" alt="Rajindra recirculating laboratory chiller" width={525} height={682} sizes="300px" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>
               <div className="flex flex-1 flex-col p-6">
                 <p className="text-xs font-semibold uppercase tracking-[.18em] text-frost">3.5 – 35 kW · ±1 °C</p>
                 <h3 className="mt-2 text-xl font-bold">Laboratory water chillers</h3>
@@ -132,7 +132,7 @@ export default function Home() {
           {products.map((p, i) => (
             <Reveal key={p.slug} delay={(i + 1) * 0.08}>
               <Link href={`/products/${p.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:border-brand hover:shadow-[0_30px_60px_-40px_rgba(35,73,130,.6)]">
-                <div className="h-[240px] overflow-hidden bg-white p-5"><Image src={p.image} alt={p.name} width={500} height={420} className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>
+                <div className="h-[240px] overflow-hidden bg-white p-5"><Image src={p.image} alt={p.name} width={500} height={420} sizes="300px" className="h-full w-full object-contain transition duration-500 group-hover:scale-105" /></div>
                 <div className="flex flex-1 flex-col border-t border-line p-6">
                   <p className="text-xs font-semibold uppercase tracking-[.18em] text-brand">{p.type}</p>
                   <h3 className="mt-2 text-xl font-bold">{p.name}</h3>
@@ -252,7 +252,7 @@ export default function Home() {
       <section className="container-x section-y grid items-center gap-12 md:grid-cols-[320px_1fr]">
         <Reveal>
           <figure className="relative">
-            <Image src={founder.photo} alt={`${founder.name}, CEO`} width={600} height={759} className="aspect-[4/5] w-full rounded-3xl object-cover" />
+            <Image src={founder.photo} alt={`${founder.name}, CEO`} width={600} height={759} sizes="(min-width: 768px) 320px, 100vw" className="aspect-[4/5] w-full rounded-3xl object-cover" />
             <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/95 px-5 py-3 backdrop-blur"><b className="block">{founder.name}</b><span className="text-sm text-steel">{founder.role}</span></figcaption>
           </figure>
         </Reveal>

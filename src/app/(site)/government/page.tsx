@@ -64,7 +64,7 @@ export default function Government() {
             {certificateDocs.map((c, i) => (
               <Reveal key={c.file} delay={i * 0.05} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
                 <a href={c.file} target="_blank" rel="noopener" className="keep-white group block aspect-[4/5] overflow-hidden border-b border-line bg-white" aria-label={`Open ${c.title} certificate (PDF)`}>
-                  <Image src={c.image} alt={`${c.title} certificate of ${registrations.firmName}`} width={640} height={905} className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+                  <Image src={c.image} alt={`${c.title} certificate of ${registrations.firmName}`} width={640} height={905} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
                 </a>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-lg font-bold">{c.title}</h3>

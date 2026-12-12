@@ -25,6 +25,15 @@ All text, products, addresses and phone numbers are in `src/data/site.ts`.
 Fields marked `fillIn: true` (GSTIN, Udyam no., GeM seller ID, ISO certificate no.) show as yellow
 tags until real values are entered. Document downloads on `/government/` need the PDFs.
 
+## Images
+
+Put images in `public/images/` at the largest size you have (photos at least 1600 px wide
+where possible) and use them with `next/image`. Before `dev` and `build`,
+`tools/make-image-sizes.mjs` saves each one at several widths in `public/_img/`, and every
+`<Image>` gets a `srcset` from those copies, so phones download small files and retina screens
+get sharp ones. Give an `<Image>` that is sized by its layout (`w-full`, `fill`) a `sizes` value
+for how wide it is shown. Nothing is enlarged: an image can only be as sharp as its original.
+
 ## Putting it live
 
     npm run build        # writes the static site to out/

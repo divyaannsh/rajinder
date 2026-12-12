@@ -42,3 +42,7 @@ next-env.d.ts
 
 # company stamps and signature (never commit; only the encrypted public/stamps.lock.json goes in)
 /private/
+
+# image sizes made by tools/make-image-sizes.mjs before dev and build
+/public/_img/
+/src/lib/image-widths.json
