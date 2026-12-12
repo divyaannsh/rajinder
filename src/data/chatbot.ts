@@ -176,7 +176,7 @@ const INTENTS: Intent[] = [
     }) },
   { id: "reviews", keys: ["review", "reviews", "testimonial", "testimonials", "feedback", "customer feedback", "client feedback", "customer review", "customer reviews", "appreciation", "appreciation letter", "performance certificate", "performance letter", "customer letter", "rating", "ratings", "satisfied customers", "happy customers"],
     reply: () => ({
-      text: testimonials.map((r) => `${r.org}, ${r.place} wrote to us about the ${r.equipment} we supplied in ${r.supplied}:\n"${r.quote.split(". ").slice(-1)[0]}"`).join("\n\n"),
+      text: testimonials.map((r) => `${r.org}${r.dept ? `, ${r.dept}` : ""} (${r.place}), about our ${r.equipment.charAt(0).toLowerCase() + r.equipment.slice(1)}:\n"${r.excerpt}"`).join("\n\n"),
       links: [{ label: "Read on the website", href: "/#reviews" }, { label: "Full reference list", href: "/installations/" }],
     }) },
   { id: "certs", keys: ["iso", "ce", "certified", "certificate", "certificates", "certification", "msme", "ukca", "ukaf", "udyam", "qro", "quality", "standard", "approved", "9001", "14001", "45001"],
@@ -185,10 +185,7 @@ const INTENTS: Intent[] = [
         `We are a CE, UKCA and ISO certified MSME manufacturer.\n` +
         `${list(certificateDocs.map((c) => `${c.title}: ${c.number} (${c.meta.toLowerCase()})`))}\n` +
         `Other certifications: ${certifications.filter((c) => !c.name.startsWith("ISO")).map((c) => c.name).join(", ")}.`,
-      links: [
-        ...certificateDocs.map((c) => ({ label: `${c.title} (PDF)`, href: c.file, external: true })),
-        { label: "Government & PSU details", href: "/government/" },
-      ],
+      links: [{ label: "Certificates & Government details", href: "/government/" }],
     }) },
   { id: "about", keys: ["about", "company", "since", "established", "experience", "years", "history", "kab se", "purani", "who are you", "rajindra", "kaun ho", "kya karte", "introduction", "details"],
     reply: () => ({ text: `${company.name} has built industrial and laboratory water chillers since ${heritage.since}, in our own factory in Greater Noida. We design, manufacture, install and service cooling systems for industry, research labs and government.`, links: [{ label: "About us", href: "/about/" }] }) },

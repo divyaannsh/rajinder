@@ -160,12 +160,12 @@ export const registrations = {
   isoValidTo: "24 March 2028",
 };
 
-// Scanned certificates, shown as cards on the Government & PSU page. PDFs in public/downloads.
+// Scanned certificates, shown as cards on the Government & PSU page (image only, no PDF download).
 export const certificateDocs = [
-  { title: "ISO 9001:2015", subtitle: "Quality management system", number: "UQ-2025032529", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-9001-2015.pdf", image: "/images/certs/iso-9001-2015.webp" },
-  { title: "ISO 14001:2015", subtitle: "Environmental management system", number: "UQ-2025032530", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-14001-2015.pdf", image: "/images/certs/iso-14001-2015.webp" },
-  { title: "ISO 45001:2018", subtitle: "Occupational health & safety", number: "UQ-2025032531", meta: `Valid to ${registrations.isoValidTo}`, file: "/downloads/rajindra-iso-45001-2018.pdf", image: "/images/certs/iso-45001-2018.webp" },
-  { title: "Udyam (MSME) registration", subtitle: "Micro enterprise · Manufacturing", number: registrations.udyam, meta: "Registered 28 Sep 2020", file: "/downloads/rajindra-udyam-registration.pdf", image: "/images/certs/udyam-registration.webp" },
+  { title: "ISO 9001:2015", subtitle: "Quality management system", number: "UQ-2025032529", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-9001-2015.webp" },
+  { title: "ISO 14001:2015", subtitle: "Environmental management system", number: "UQ-2025032530", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-14001-2015.webp" },
+  { title: "ISO 45001:2018", subtitle: "Occupational health & safety", number: "UQ-2025032531", meta: `Valid to ${registrations.isoValidTo}`, image: "/images/certs/iso-45001-2018.webp" },
+  { title: "Udyam (MSME) registration", subtitle: "Micro enterprise · Manufacturing", number: registrations.udyam, meta: "Registered 28 Sep 2020", image: "/images/certs/udyam-registration.webp" },
 ] as const;
 
 export const faqs = [
@@ -270,6 +270,8 @@ export const installs: { org: string; place: string; use: string; sector: Sector
   { org: "IIT Delhi, Mechanical Engg.", place: "New Delhi", use: "Laboratory cooling", sector: "academic" },
   { org: "IIT Delhi, Mechanical Engg.", place: "New Delhi", use: "Biomedical equipment", sector: "academic" },
   { org: "IIT Kanpur, Centre for Nanoscience", place: "Kanpur", use: "XRD (PANalytical)", sector: "academic" },
+  { org: "IIT Kanpur, Centre for Nanoscience", place: "Kanpur", use: "SEM", sector: "academic" }, // IIT Kanpur letter, 2017
+  { org: "IIT Kanpur, Centre for Nanoscience", place: "Kanpur", use: "High-temperature furnace", sector: "academic" },
   { org: "IIT (BHU), SMST", place: "Varanasi", use: "PPMS (Quantum Design)", sector: "academic" },
   { org: "IIT (BHU), SMST", place: "Varanasi", use: "18 kW X-ray generator (Rigaku)", sector: "academic" },
   { org: "IIT Roorkee", place: "Roorkee", use: "SQUID / PPMS (Quantum Design)", sector: "academic" },
@@ -281,6 +283,7 @@ export const installs: { org: string; place: string; use: string; sector: Sector
   { org: "Shiv Nadar University", place: "Dadri", use: "Sputtering system", sector: "academic" },
   { org: "Shiv Nadar University", place: "Dadri", use: "Laser", sector: "academic" },
   { org: "Shiv Nadar University", place: "Dadri", use: "PPMS (Quantum Design)", sector: "academic" },
+  { org: "GGS Indraprastha University, USBAS", place: "New Delhi", use: "Laboratory water chiller", sector: "academic" }, // GGSIPU certificate, 2019
   { org: "National Physical Laboratory (NPL)", place: "New Delhi", use: "XRD (PANalytical)", sector: "national" },
   { org: "National Physical Laboratory (NPL)", place: "New Delhi", use: "XRF (Rigaku)", sector: "national" },
   { org: "CSIR-IMTECH", place: "Chandigarh", use: "18 kW X-ray (Rigaku)", sector: "national" },
@@ -438,21 +441,68 @@ export const clientNames: { name: string; place?: string; logo: string; group: C
 // Not shown on the site (the company asked to remove them, 9 Dec 2026). Kept so the chatbot never claims them.
 export const unconfirmedClients = ["ISRO", "BARC", "Indian Air Force", "Ministry of Defence", "Ministry of Home Affairs"] as const;
 
-// Real customer letters, quoted word for word. Only the organisation is named: the writer's name,
-// designation, contact details and the purchase order number are left out ("…" marks the order number).
+// Real customer letters, quoted word for word (only the capitals of the company's name are evened out).
+// Only the organisation and its department are named: the writer's name, designation, contact details,
+// the letter's date and purchase order numbers are left out ("…" marks a cut).
+// excerpt: one sentence of the quote, used by the chatbot.
 export type Testimonial = {
-  quote: string; org: string; place: string; logo?: string;
-  equipment: string; supplied: string;
+  kind: string; quote: string; excerpt: string;
+  org: string; dept?: string; place: string; logo?: string;
+  equipment: string; supplied?: string; service?: string; inUse?: string;
 };
 export const testimonials: readonly Testimonial[] = [
   {
+    kind: "Appreciation letter",
     quote:
       "I am writing to express our appreciation for the performance of the 15 TR Water Cooled chiller supplied by your organization M/s Rajindra Air Conditioners … in July 2025. " +
       "Since its installation and commissioning, the unit has been operating reliably and consistently meeting our cooling requirements without any issues.",
+    excerpt: "Since its installation and commissioning, the unit has been operating reliably and consistently meeting our cooling requirements without any issues.",
     org: "Bharat Electronics Limited",
+    dept: "TS-Avionics, Electronic Warfare & Avionics",
     place: "Bengaluru",
     logo: "/images/clients/bel.png",
     equipment: "15 TR water-cooled chiller",
     supplied: "July 2025",
+  },
+  {
+    kind: "Certificate", // letter of 15 Mar 2019
+    quote:
+      "M/s Rajindra Airconditioners supplies good quality of chillers and also very good quality service. " +
+      "I strongly recommend this company chillers as good as the International standard chillers for any applications. " +
+      "In our laboratory we are using this chiller nearly 8 years without any maintenance.",
+    excerpt: "In our laboratory we are using this chiller nearly 8 years without any maintenance.",
+    org: "Guru Gobind Singh Indraprastha University",
+    dept: "University School of Basic & Applied Sciences",
+    place: "New Delhi",
+    logo: "/images/clients/ggsipu.png", // emblem from the letterhead
+    equipment: "Laboratory water chiller",
+    inUse: "Nearly 8 years without any maintenance",
+  },
+  {
+    kind: "Performance certificate", // letter of 5 Sep 2017
+    quote:
+      "This is to certify that we purchased closed loop water chiller unit for XRF from Rajindra Airconditioners, New Delhi in 2013 and vide our order number … dated 10.08.2016. " +
+      "These systems have since then been installed and commissioned and running satisfactorily.",
+    excerpt: "These systems have since then been installed and commissioned and running satisfactorily.",
+    org: "Johnson Matthey Chemicals India",
+    dept: "Analytical Services, Panki Works",
+    place: "Kanpur",
+    logo: "/images/clients/johnson-matthey.png",
+    equipment: "Closed-loop water chillers for XRF",
+    supplied: "2013 and 2016",
+    service: "Under our annual maintenance contract",
+  },
+  {
+    kind: "Appreciation letter", // letter of 22 Aug 2017; the letter misspells the company's name, so the quote starts after it
+    quote:
+      "They respond promptly on call and generally fix the problem in due course of time. So the downtime for our equipment's is minimum. " +
+      "We are expecting same service in future … and wish all the best for their business in years coming ahead.",
+    excerpt: "They respond promptly on call and generally fix the problem in due course of time. So the downtime for our equipment's is minimum.",
+    org: "IIT Kanpur",
+    dept: "Centre for Nanosciences",
+    place: "Kanpur",
+    logo: "/images/clients/iit-kanpur.png",
+    equipment: "Chillers for XRD, SEM and a high-temperature furnace",
+    service: "Annual maintenance contract since 2010",
   },
 ];

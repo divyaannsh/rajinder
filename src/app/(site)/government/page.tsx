@@ -59,21 +59,18 @@ export default function Government() {
 
       <section className="bg-ice section-y">
         <div className="container-x">
-          <SectionHeading eyebrow="Downloads" title="Certificates & documents" intro="Documents commonly asked for in vendor registration and tenders. Click a certificate to open the PDF." />
+          <SectionHeading eyebrow="Certifications" title="Certificates & registrations" intro="Rajindra Air Conditioners is ISO 9001, ISO 14001 and ISO 45001 certified, and registered as an MSME under Udyam." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {certificateDocs.map((c, i) => (
-              <Reveal key={c.file} delay={i * 0.05} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
-                <a href={c.file} target="_blank" rel="noopener" className="keep-white group block aspect-[4/5] overflow-hidden border-b border-line bg-white" aria-label={`Open ${c.title} certificate (PDF)`}>
-                  <Image src={c.image} alt={`${c.title} certificate of ${registrations.firmName}`} width={640} height={905} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                </a>
+              <Reveal key={c.title} delay={i * 0.05} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white">
+                <div className="keep-white aspect-[4/5] overflow-hidden border-b border-line bg-white">
+                  <Image src={c.image} alt={`${c.title} certificate of ${registrations.firmName}`} width={640} height={905} sizes="(min-width: 1024px) 290px, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover object-top" />
+                </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-lg font-bold">{c.title}</h3>
                   <p className="text-sm text-steel">{c.subtitle}</p>
                   <p className="mt-3 font-mono text-[13px] font-semibold">{c.number}</p>
                   <p className="text-sm text-steel">{c.meta}</p>
-                  <a href={c.file} download className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-line px-4 py-2 text-sm font-semibold transition hover:border-brand hover:text-brand">
-                    <Download className="size-4" aria-hidden="true" />Download PDF
-                  </a>
                 </div>
               </Reveal>
             ))}
