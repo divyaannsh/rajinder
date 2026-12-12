@@ -14,7 +14,7 @@ import { testimonials } from "@/data/site";
    animations off, so the bar never ends and the letters only change with the arrows. */
 
 const INK = "#0a2540", CYAN = "#678fd5"; // secondary blue reads on the dark card
-const SECONDS = 8; // each letter stays up this long
+const SECONDS = 2; // each letter stays up this long (client asked for 2 s, 12 Dec 2026)
 
 export default function Testimonials() {
   const [i, setI] = useState(0);
