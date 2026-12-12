@@ -9,6 +9,7 @@ export const company = {
   phoneDisplay: "+91-92666 63822",
   phoneTel: "+919266663822",
   email: "info@rajindrachiller.co.in",
+  website: "https://www.rajindraairconditioners.com", // links, link previews, sitemap and the company profile use this
   whatsapp: "https://wa.me/919266663822?text=Hi%2C%20I%20am%20interested%20in%20your%20chillers.",
   hours: "Mon – Sat, 10:00 – 18:30",
   office: "F-45, Jor Bagh Rd, Block F, BK Dutt Colony, New Delhi, Delhi 110003",

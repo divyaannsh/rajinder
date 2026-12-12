@@ -61,7 +61,7 @@ h1 span{background:linear-gradient(90deg,#38bdf8,#7aa2ff);-webkit-background-cli
 <h1>Supplied to India's<br><span>most demanding institutions</span></h1>
 <p class="sub">Industrial water chillers &amp; air conditioning systems, manufactured in Greater Noida.</p>
 <div class="grid">${cards}</div>
-<div class="foot"><div><b>+91-92666 63822</b><p>info@rajindrachiller.co.in · rajindrachiller.co.in</p></div>
+<div class="foot"><div><b>+91-92666 63822</b><p>info@rajindrachiller.co.in · rajindraairconditioners.com</p></div>
 <div class="cert">CE · UKCA · ISO 9001:2015<br>MSME registered manufacturer</div></div>
 </div></body></html>`;
 }

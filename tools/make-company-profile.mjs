@@ -15,7 +15,7 @@ import {
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, "public/downloads/rajindra-company-profile.pdf");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const SITE = "www.rajindrachiller.co.in";
+const SITE = company.website.replace(/^https?:\/\//, "");
 
 // Chrome copies JPEG data into the PDF as-is but stores WebP/PNG losslessly (a 12 MB file),
 // so every photo is re-encoded to a downsized JPEG first.
