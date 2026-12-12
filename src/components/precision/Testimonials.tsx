@@ -1,24 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Mail, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail, Pause, Play, Quote } from "lucide-react";
 import { testimonials } from "@/data/site";
 
 /* Real customer letters (site.ts → testimonials). One letter shows on its own;
-   with more than one, arrows and a counter appear to move between them. Renders nothing when the list is empty. */
+   with more than one, arrows and a counter appear to move between them. Renders nothing when the list is empty.
+   Auto-rotation: a progress bar fills under the arrows and the next letter shows when it ends, so pausing
+   the bar pauses the rotation too. It pauses while the pointer or keyboard focus is on the letters, while
+   they are off screen, and when the pause button is pressed. With reduced motion, globals.css switches
+   animations off, so the bar never ends and the letters only change with the arrows. */
 
 const INK = "#0a2540", CYAN = "#678fd5"; // secondary blue reads on the dark card
+const SECONDS = 8; // each letter stays up this long
 
 export default function Testimonials() {
   const [i, setI] = useState(0);
+  const [stopped, setStopped] = useState(false); // pause button
+  const [held, setHeld] = useState(false);       // pointer over or focus inside
+  const [onScreen, setOnScreen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const n = testimonials.length;
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   if (!n) return null;
   const t = testimonials[i];
+  const running = n > 1 && !stopped && !held && onScreen;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.4fr_.6fr]">
+    <div
+      ref={box}
+      className="grid gap-6 lg:grid-cols-[1.4fr_.6fr]"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false); }}
+    >
       <div className="relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-8 text-white md:p-12" style={{ background: INK }}>
         <div className="flex items-start justify-between gap-4">
           <Quote className="size-12 shrink-0" style={{ color: CYAN }} aria-hidden="true" />
@@ -40,7 +66,18 @@ export default function Testimonials() {
           <div className="mt-8 flex items-center gap-4">
             <button type="button" onClick={() => setI((i - 1 + n) % n)} aria-label="Previous letter" className="grid size-11 place-items-center rounded-full border border-white/25 hover:bg-white/10"><ArrowLeft className="size-5" /></button>
             <button type="button" onClick={() => setI((i + 1) % n)} aria-label="Next letter" className="grid size-11 place-items-center rounded-full bg-white hover:bg-white/90" style={{ color: INK }}><ArrowRight className="size-5" /></button>
-            <span className="text-sm font-semibold tabular-nums text-white/60" aria-live="polite">{i + 1} / {n}</span>
+            <span className="text-sm font-semibold tabular-nums text-white/60" aria-live={running ? "off" : "polite"}>{i + 1} / {n}</span>
+            <span className="relative ml-1 hidden h-[3px] min-w-12 flex-1 overflow-hidden rounded-full bg-white/15 motion-safe:block" aria-hidden="true">
+              <span
+                key={i}
+                onAnimationEnd={() => setI((k) => (k + 1) % n)}
+                className="absolute inset-0 origin-left rounded-full"
+                style={{ background: CYAN, animation: `letter-progress ${SECONDS}s linear forwards`, animationPlayState: running ? "running" : "paused" }}
+              />
+            </span>
+            <button type="button" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Play letters automatically" : "Pause automatic letters"} aria-pressed={stopped} className="hidden size-9 place-items-center rounded-full border border-white/25 text-white/80 hover:bg-white/10 motion-safe:grid">
+              {stopped ? <Play className="size-4" /> : <Pause className="size-4" />}
+            </button>
           </div>
         )}
       </div>
