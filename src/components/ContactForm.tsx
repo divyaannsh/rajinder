@@ -15,10 +15,12 @@ const TYPES = [
 
 type Status = { state: "idle" | "sending" | "ok" | "error"; text?: string };
 
-// Sends each enquiry to company.email through FormSubmit (formsubmit.co), which needs no server, so
-// the form works on a static host such as Vercel. The first enquiry ever sent makes FormSubmit email
-// an "Activate Form" link to that address; enquiries are delivered once it has been clicked.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${company.email}`;
+// Sends each enquiry through FormSubmit (formsubmit.co), which needs no server, so the form works on a
+// static host such as Vercel. The code below is FormSubmit's alias for sales.rajindraaircon@gmail.com
+// (from its activation email, activated 12 Dec 2026), so the address is not in the request URL.
+// If company.email changes, put the new address here in place of the code: FormSubmit then emails an
+// "Activate Form" link to it, and enquiries are delivered once that has been clicked.
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/72f4d2498f82d41ca049dd85e0f3439f";
 
 export default function ContactForm() {
   const params = useSearchParams();

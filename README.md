@@ -42,6 +42,8 @@ The site runs on Vercel, which builds every push to `main` of this repository; t
 (`company.website` in `src/data/site.ts`) is www.rajindraairconditioners.com. `out/` is plain
 HTML/CSS/JS, so any static hosting works too. No Node server is needed.
 
-The contact form sends enquiries to `company.email` through FormSubmit (formsubmit.co), so it
-needs no server either. The first enquiry after the email address changes makes FormSubmit send
-an "Activate Form" link to that address; click it once and enquiries are delivered.
+The contact form sends enquiries to sales.rajindraaircon@gmail.com through FormSubmit
+(formsubmit.co), so it needs no server either. `FORM_ENDPOINT` in `src/components/ContactForm.tsx`
+holds FormSubmit's code for that address, not the address itself. If the email changes, put the
+new address there in place of the code: the first enquiry then makes FormSubmit send an
+"Activate Form" link to it; click it once and enquiries are delivered.
