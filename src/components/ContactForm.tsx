@@ -15,13 +15,11 @@ const TYPES = [
 
 type Status = { state: "idle" | "sending" | "ok" | "error"; text?: string };
 
-// Sends each enquiry through FormSubmit (formsubmit.co), which needs no server, so the form works on a
-// static host such as Vercel. The code below is FormSubmit's alias for the earlier address,
-// sales.rajindraaircon@gmail.com (activated 12 Dec 2026), so the address is not in the request URL. It stays
-// until FormSubmit's "Activate Form" link for company.email (sales@rajindraairconditioners.com) has been clicked.
-// If company.email changes, put the new address here in place of the code: FormSubmit then emails an
-// "Activate Form" link to it, and enquiries are delivered once that has been clicked.
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/72f4d2498f82d41ca049dd85e0f3439f";
+// Sends each enquiry to company.email (sales@rajindraairconditioners.com, Microsoft 365) through FormSubmit
+// (formsubmit.co), which needs no server, so the form works on a static host such as Vercel. FormSubmit
+// was activated for this address on 17 Dec 2026. If company.email changes, the first enquiry makes
+// FormSubmit email an "Activate Form" link to the new address; enquiries are delivered once it is clicked.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${company.email}`;
 
 export default function ContactForm() {
   const params = useSearchParams();
