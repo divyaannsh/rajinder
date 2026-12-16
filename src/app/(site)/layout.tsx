@@ -2,9 +2,10 @@ import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ScrollToTop from "@/components/ScrollToTop";
 import { ScrollProgress } from "@/components/Fx";
 
-// The live site's chrome: accessibility bar, navigation, footer, floating call/WhatsApp.
+// The live site's chrome: accessibility bar, navigation, footer, floating call/WhatsApp, back-to-top.
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -20,6 +21,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppButton />
+      <ScrollToTop />
     </>
   );
 }
