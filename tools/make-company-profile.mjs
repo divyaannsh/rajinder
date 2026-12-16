@@ -21,7 +21,7 @@ const SITE = company.website.replace(/^https?:\/\//, "");
 // so every photo is re-encoded to a downsized JPEG first.
 const jpeg = new Map();
 await Promise.all(
-  [...gallery.map((g) => g.src), founder.photo, ...products.map((p) => p.image), ...certificateDocs.map((c) => c.image)].map(async (p) => {
+  [...gallery.map((g) => g.src), founder.photo, ...products.map((p) => p.image)].map(async (p) => {
     const buf = await sharp(join(ROOT, "public", p)).flatten({ background: "#ffffff" })
       .resize({ width: 900, height: 900, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
     jpeg.set(p, `data:image/jpeg;base64,${buf.toString("base64")}`);
@@ -60,8 +60,8 @@ thead th{background:#234982;color:#fff;font-weight:600}tbody th{background:#f4f7
 .cover .addr b{color:#fff}
 /* gallery */
 .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}.photos img{width:100%;height:58mm;object-fit:cover;border-radius:2.5mm;border:1px solid #dfe5ee}
-.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}.certs img{width:100%;height:40mm;object-fit:cover;object-position:top;border:1px solid #dfe5ee;border-radius:2mm}
-.certs b{display:block;font-size:9pt;margin-top:1.5mm}.certs span{display:block;font-size:7.8pt;color:#56636f}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}.certs>div{border:1px solid #dfe5ee;border-top:2.5px solid #234982;border-radius:2mm;padding:3mm 3.5mm;background:#fff}
+.certs b{display:block;font-size:9.5pt}.certs span{display:block;font-size:7.8pt;color:#56636f;margin-top:.8mm}
 .contact{background:#f4f7fb;border-radius:3mm;padding:5mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm 8mm}.contact p{font-size:9pt}`;
 
 const TOTAL = 6;
@@ -140,7 +140,7 @@ const regRows = [
 ];
 const certsPage = `<section class="page">${head("Certifications & contact")}
   <div class="kick">Certified manufacturer</div><h2>Certifications &amp; registrations</h2>
-  <div class="certs">${certificateDocs.map((c) => `<div><img src="${img(c.image)}" alt=""><b>${esc(c.title)}</b><span class="mono">${esc(c.number)}</span><span>${esc(c.meta)}</span></div>`).join("")}</div>
+  <div class="certs">${certificateDocs.map((c) => `<div><b>${esc(c.title)}</b><span>${esc(c.subtitle)}</span><span class="mono">${esc(c.number)}</span><span>${esc(c.meta)}</span></div>`).join("")}</div>
   <p style="margin-top:2.5mm;font-size:8.5pt">ISO certificates issued by ${esc(registrations.isoBody)}; verify at ${esc(registrations.isoVerify.replace("https://", ""))}.</p>
   <table style="margin-top:4mm"><tbody>${regRows.map(([k, v]) => `<tr><th>${esc(k)}</th><td class="mono">${esc(v)}</td></tr>`).join("")}</tbody></table>
   <div class="sec"><div class="kick">After-sales support</div>
