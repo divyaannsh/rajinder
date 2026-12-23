@@ -1,4 +1,4 @@
-import { company, models, registrations, type Model } from "@/data/site";
+import { company, heritage, models, registrations, type Model } from "@/data/site";
 import { finYear, seqOf, today } from "@/data/quote";
 
 /* Detailed quotation (Word). The client's chosen layout: cover, key features, scope of supply,
@@ -35,33 +35,56 @@ export const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Bo
 const tons = (m: Model) => parseFloat(m.name.replace(/[^\d.]/g, ""));
 const kcal = (w: number) => Math.round((w * 0.86) / 10) * 10;
 
+// In each point, a closing "(…)" is printed bold: the benefit, as in the chosen layout.
 export const DEFAULT_FEATURES: FeatureGroup[] = [
   { heading: "Housing", points: [
-    "Frame in CRCA sheet steel, 7-tank degreasing and powder coating (durable and rust resistant).",
-    "Colour RAL 7035 white with Pepsi blue panels.",
-    "Removable side panels for easy service and electrical access.",
-    "Castor wheels or hard mounting, as required at site.",
+    "Frame in CRCA sheet steel with 7-tank degreasing and powder coating. (Durable and rust resistant)",
+    "Colour RAL 7035 white with Pepsi blue panels. (Clean look for labs and plants)",
+    "Removable side panels. (Easy service and electrical access)",
+    "Castor wheels or hard mounting, as required at site. (Easy to move or fix in place)",
   ].join("\n") },
   { heading: "Refrigerant circuit", points: [
-    "Eco-friendly refrigerant R-407C (other refrigerants on request).",
-    "Hermetically sealed reciprocating / scroll compressor from Emerson, Tecumseh or equivalent, with F class motor insulation.",
-    "Air-cooled condenser with internally grooved copper tubes and aluminium fins, sized for Indian summers up to 50 °C ambient.",
-    "Axial condenser fan with F class motor, IP44.",
-    "Brazed plate heat exchanger (BPHE) evaporator in SS 316, tested at 40 bar.",
-    "Filter drier, HP and LP switches and thermostatic expansion valve in the refrigeration line.",
+    "Eco-friendly refrigerant R-407C; other refrigerants on request. (CFC-free)",
+    "Hermetically sealed reciprocating / scroll compressor from Emerson, Tecumseh or equivalent, with F class motor insulation. (Proven compressors, long life)",
+    "Air-cooled condenser with internally grooved copper tubes and aluminium fins. (Sized for Indian summers up to 50 °C ambient)",
+    "Axial condenser fan with F class motor, IP44. (Runs cool in hot plant rooms)",
+    "Brazed plate heat exchanger (BPHE) evaporator in SS 316, tested at 40 bar. (High heat transfer, no corrosion)",
+    "Filter drier, HP and LP switches and thermostatic expansion valve in the refrigeration line. (Clean, protected refrigerant circuit)",
   ].join("\n") },
   { heading: "Water circuit", points: [
-    "SS 304 reservoir with nitrile rubber insulation.",
-    "Centrifugal pump with SS 304 impeller and SS casing, EPDM mechanical seal, IP65 motor.",
-    "CPVC (Astral) piping and analog pressure gauge.",
-    "Temperature sensor, anti-freeze (AFT) sensor and bypass valve at the pump discharge.",
+    "SS 304 reservoir with nitrile rubber insulation. (Contamination free, no condensation)",
+    "Centrifugal pump with SS 304 impeller and SS casing, EPDM mechanical seal, IP65 motor. (No rust in the water line)",
+    "CPVC (Astral) piping and analog pressure gauge. (Leak-free, easy to check)",
+    "Temperature sensor, anti-freeze (AFT) sensor and bypass valve at the pump discharge. (Protects the evaporator and pump)",
   ].join("\n") },
   { heading: "Switch board", points: [
-    "Microprocessor / PLC controller with LCD / LED display, ±1 °C accuracy with 2 NTC probes.",
-    "MPCB, contactors, MCB and main switch complying with IEC standards.",
-    "Single phase preventer, indicators, cable glands, terminal blocks and lugs.",
-    "Powder-coated electrical cabinet with industrial lock: IP54 for outdoor, IP41 for indoor installation.",
+    "Microprocessor / PLC controller with LCD / LED display and 2 NTC probes. (±1 °C temperature accuracy)",
+    "MPCB, contactors, MCB and main switch complying with IEC standards. (Independent protection for each motor)",
+    "Single phase preventer, indicators, cable glands, terminal blocks and lugs. (Safe wiring, clear status at a glance)",
+    "Powder-coated electrical cabinet with industrial lock: IP54 for outdoor, IP41 for indoor installation. (Electrical panel protected at site)",
   ].join("\n") },
+];
+
+// Split a line so that its closing "(…)" can be printed bold.
+export function emphasis(text: string): { text: string; bold: boolean }[] {
+  const m = text.match(/^(.*?)\s*(\([^()]*\))\.?\s*$/);
+  return m && m[1] ? [{ text: `${m[1]} `, bold: false }, { text: m[2], bold: true }] : [{ text, bold: false }];
+}
+
+// The band under the cover photo.
+export const highlights: [string, string][] = [
+  ["ISO CERTIFIED", "9001 · 14001 · 45001"],
+  ["MADE IN INDIA", `Own works, since ${heritage.since}`],
+  ["EXPERT SUPPORT", "Installation & AMC"],
+  ["WARRANTY", "12 months"],
+];
+
+// The navy contact band at the foot of every page.
+export const contactItems = () => [
+  ["EMAIL", company.email],
+  ["PHONE", company.phoneDisplay],
+  [registrations.firmName.toUpperCase(), `GSTIN: ${registrations.gstin[0]?.value ?? ""}`],
+  ["WEBSITE", company.website.replace(/^https?:\/\//, "")],
 ];
 
 export const DEFAULT_SCOPE: ScopeRow[] = [
@@ -160,7 +183,7 @@ export const DEFAULT_TERMS: TermRow[] = [
 const QUOTE_SAVED = "rajindra-quote-saved"; // the short quotation tool's saved list and numbering, shared so numbers never repeat
 const QUOTE_PREFS = "rajindra-quote-prefs";
 export const PROPOSAL_SAVED = "rajindra-proposal-saved";
-export const PROPOSAL_CURRENT = "rajindra-proposal-current";
+export const PROPOSAL_CURRENT = "rajindra-proposal-current-v2"; // v2: restyled layout with bold benefits; earlier drafts start fresh
 
 const read = <T,>(key: string, fallback: T): T => {
   try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; }

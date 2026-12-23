@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Copy, FileDown, FilePlus2, Mail, Plus, Save, Share2, Trash2 } from "lucide-react";
 import { models } from "@/data/site";
 import {
-  PROPOSAL_CURRENT, PROPOSAL_SAVED, applyModel, claimNo, lines, newProposal, nextProposalNo, ordering, titleOf,
+  PROPOSAL_CURRENT, PROPOSAL_SAVED, applyModel, claimNo, contactItems, emphasis, highlights, lines, newProposal, nextProposalNo, ordering, titleOf,
   type Proposal,
 } from "@/data/proposal";
 import { ToolNav, longDate } from "@/components/docs/DocParts";
@@ -234,6 +234,7 @@ export default function ProposalTool() {
           </Section>
 
           <Section title="6. Key features">
+            <p className="text-xs text-steel">One point per line. Text in brackets at the end of a line, like (Durable and rust resistant), prints in bold.</p>
             {features.rows.map((g, i) => (
               <div key={i} className="space-y-2 rounded-xl border border-line p-3">
                 <div className="flex gap-2">
@@ -279,82 +280,111 @@ export default function ProposalTool() {
 }
 
 /* ───────────── Preview: one A4 sheet per section, as in the Word file ───────────── */
+const SERIF = { fontFamily: "Cambria, Georgia, 'Times New Roman', serif" };
 function Page({ children }: { children: ReactNode }) {
   return (
-    <section className="mx-auto flex min-h-[297mm] w-[210mm] flex-col bg-white px-[13mm] py-[8mm] text-[10pt] text-[#0a1a3f] shadow-[0_20px_60px_-30px_rgba(10,26,63,.45)]">
+    <section className="mx-auto flex min-h-[297mm] w-[210mm] flex-col bg-white px-[12.7mm] pt-[6mm] pb-[5mm] text-[10pt] text-[#1a1a1a] shadow-[0_20px_60px_-30px_rgba(10,26,63,.45)]">
       {/* eslint-disable-next-line @next/next/no-img-element -- the letterhead exactly as in the Word file */}
       <img src="/images/docs/letterhead.jpg" alt="Rajindra Airconditioners letterhead" className="mb-[8mm] w-full" />
       <div className="flex-1">{children}</div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/docs/certifications-strip.jpg" alt="ISO, CE, MSME and other certifications" className="mx-auto mt-[6mm] w-[92%]" />
+      <img src="/images/docs/certifications-strip.jpg" alt="ISO, CE, MSME and other certifications" className="mx-auto mt-[6mm] w-[85%]" />
+      <div className="mt-[1.5mm] grid grid-cols-[23fr_18fr_35fr_24fr] bg-[#1f3864] text-[7.5pt] leading-tight">
+        {contactItems().map(([k, v], i) => (
+          <div key={k} className={`px-[2.5mm] py-[1.8mm] ${i ? "border-l border-[#5b6e99]" : ""}`}><b className="block text-[#f2c14e]">{k}</b><span className="text-white">{v}</span></div>
+        ))}
+      </div>
     </section>
   );
 }
-const Label = ({ children }: { children: ReactNode }) => <div className="mb-[4mm] inline-block bg-[#1b2a7a] px-[4mm] py-[1.5mm] text-[13pt] font-bold text-white">{children}</div>;
-const th = "border border-[#b8c2d6] bg-[#1b2a7a] px-[2mm] py-[1.2mm] text-left font-semibold text-white";
-const td = "border border-[#b8c2d6] px-[2mm] py-[1.2mm] align-top";
+const Label = ({ children, upper }: { children: ReactNode; upper?: boolean }) => (
+  <div style={SERIF} className={`mb-[5mm] inline-block border-[1.5pt] border-[#c9a227] bg-[#1f3864] px-[5mm] py-[1.8mm] text-[15pt] font-bold text-[#f2c14e] ${upper ? "uppercase" : ""}`}>{children}</div>
+);
+const th = "border border-[#95b3d7] bg-[#4f81bd] px-[2mm] py-[1.2mm] text-center font-bold text-white";
+const td = "border border-[#95b3d7] px-[2mm] py-[1mm] align-middle";
+const rowFill = (i: number) => (i % 2 ? "bg-[#eef3fa]" : "bg-[#dce6f1]");
 const Lines = ({ s }: { s: string }) => <>{lines(s).map((l, i) => <div key={i}>{l}</div>)}</>;
+const Rich = ({ s }: { s: string }) => <>{emphasis(s).map((x, i) => (x.bold ? <b key={i} className="text-[#1f3864]">{x.text}</b> : <span key={i}>{x.text}</span>))}</>;
+const ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"];
 
 function Preview({ p }: { p: Proposal }) {
-  const attn = [p.to.attention && `Kind attention: ${p.to.attention}`, p.to.phone && `Contact: ${p.to.phone}`, p.to.email && `Email: ${p.to.email}`].filter(Boolean).join("   ");
+  const attn = [p.to.attention && `Kind Attention: ${p.to.attention}`, p.to.phone && `Cont.: ${p.to.phone}`, p.to.email && `Email: ${p.to.email}`].filter(Boolean).join("     ");
+  const contactLines = [p.contact.email, p.contact.phone, p.contact.name && `Mr. ${p.contact.name}`].filter(Boolean) as string[];
+  const listRows = (title: string, values: string[]) => values.map((v, i) => (
+    <tr key={`${title}${i}`} className={i ? "bg-[#eef3fa]" : "bg-[#b8cce4]"}><td className={td} /><td className={`${td} font-bold`}>{i ? "" : title}</td><td className={`${td} font-bold`}>{v}</td></tr>
+  ));
   return (
     <>
       <Page>
-        <div className="flex justify-between text-[9pt] text-[#4a5670]"><div>Quotation no<br /><b className="text-[11pt] text-[#0a1a3f]">{p.no}</b></div><div className="text-right">Date<br /><b className="text-[11pt] text-[#0a1a3f]">{longDate(p.date)}</b></div></div>
-        <h2 className="mx-auto mt-[10mm] max-w-[160mm] text-center text-[18pt] font-bold leading-snug text-[#1b2a7a]">{titleOf(p)}</h2>
-        <div className="mt-[8mm] text-center text-[14pt] font-bold">To</div>
-        {attn && <div className="mx-auto mt-[3mm] w-fit border border-[#b8c2d6] px-[4mm] py-[1.5mm] text-center text-[9.5pt] font-bold">{attn}</div>}
-        <div className="mt-[5mm] text-center text-[16pt] font-bold">{p.to.org || "Customer name"}</div>
-        <div className="text-center"><Lines s={p.to.address} /></div>
+        <div className="flex justify-between text-[10pt] text-[#4a5670]"><div>Quotation no<br /><b className="text-[11pt] text-[#1a1a1a]">{p.no}</b></div><div className="text-right">Date:<br /><b className="text-[11pt] text-[#1a1a1a]">{longDate(p.date)}</b></div></div>
+        <h2 style={SERIF} className="mx-auto mt-[9mm] max-w-[175mm] text-center text-[20pt] font-bold leading-tight text-[#1f3864]">{titleOf(p)}</h2>
+        <div style={SERIF} className="mt-[7mm] text-center text-[16pt] font-bold text-[#1f3864]">To</div>
+        {attn && <div style={SERIF} className="mx-auto mt-[2mm] w-[145mm] whitespace-pre border border-[#1f3864] px-[4mm] py-[1.2mm] text-center text-[10pt] font-bold text-[#1f3864]">{attn}</div>}
+        <div style={SERIF} className="mt-[5mm] text-center text-[17pt] font-bold text-[#1f3864]">{p.to.org || "Customer name"}</div>
+        <div style={SERIF} className="text-center text-[10pt] font-bold"><Lines s={p.to.address} /></div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {p.photo && <img src={p.photo} alt="" className="mx-auto mt-[8mm] max-h-[95mm] max-w-[120mm] object-contain" />}
+        {p.photo && <img src={p.photo} alt="" className="mx-auto my-[5mm] max-h-[88mm] max-w-[160mm] object-contain" />}
+        <div className="mt-[3mm] grid grid-cols-4 border-y-[1pt] border-[#c9a227] bg-[#f5f7fb] text-center">
+          {highlights.map(([k, v], i) => <div key={k} className={`px-[2mm] py-[2.5mm] ${i ? "border-l border-[#c8d2e6]" : ""}`}><b className="block text-[9pt] text-[#1f3864]">{k}</b><span className="text-[8pt] text-[#4a5670]">{v}</span></div>)}
+        </div>
       </Page>
 
       <Page>
         <Label>Key Features of Our Chillers</Label>
         {p.features.map((g, i) => (
           <div key={i} className="mb-[3mm]">
-            <div className="font-bold text-[#1b2a7a]">{g.heading}</div>
-            <ul className="ml-[6mm] list-disc text-[9.5pt]">{lines(g.points).map((l, j) => <li key={j}>{l}</li>)}</ul>
+            <div className="text-[11pt] font-bold underline">{g.heading}</div>
+            <ul className="ml-[7mm] list-[square] text-[9.5pt] marker:text-[#1f3864]">{lines(g.points).map((l, j) => <li key={j}><Rich s={l} /></li>)}</ul>
           </div>
         ))}
       </Page>
 
       <Page>
         <Label>Scope of Supply</Label>
-        <table className="w-full border-collapse text-[9pt]">
-          <thead><tr><th className={th}>#</th><th className={th}>Item</th><th className={th}>Description</th><th className={th}>Make</th></tr></thead>
-          <tbody>{p.scope.map((r, i) => <tr key={i}><td className={td}>{i + 1}</td><td className={`${td} font-semibold`}>{r.item}</td><td className={td}><Lines s={r.description} /></td><td className={td}><Lines s={r.make} /></td></tr>)}</tbody>
+        <table className="w-full border-collapse text-[9.5pt]">
+          <thead><tr><th className={`${th} w-[7%]`} /><th className={`${th} w-[22%]`}>ITEM</th><th className={th}>DESCRIPTION</th><th className={`${th} w-[30%]`}>MAKE</th></tr></thead>
+          <tbody>{p.scope.map((r, i) => (
+            <tr key={i} className={rowFill(i)}>
+              <td className={`${td} text-center font-bold`}>{i + 1}</td><td className={td}>{r.item}</td>
+              <td className={td}>{lines(r.description).map((l, j) => <div key={j}>➢&nbsp; {l}</div>)}</td>
+              <td className={`${td} font-bold`}><Lines s={r.make} /></td>
+            </tr>
+          ))}</tbody>
         </table>
         <p className="mt-[2mm] text-[8.5pt] text-[#4a5670]">* Rajindra reserves the right to select component brands of equal or better quality.</p>
       </Page>
 
       <Page>
-        <Label>{`${p.capacity} ${p.product} Technical Data Sheet`}</Label>
-        <table className="w-full border-collapse text-[9pt]">
-          <thead><tr><th className={th}>Product parameter</th><th className={th}>Unit</th><th className={th}>{p.model}</th></tr></thead>
-          <tbody>{p.data.map((r, i) => <tr key={i} className={i % 2 ? "" : "bg-[#f4f7fb]"}><td className={td}>{r.param}</td><td className={td}>{r.unit}</td><td className={td}>{r.value}</td></tr>)}</tbody>
+        <Label>{`${p.capacity} ${p.product} Technical Datasheet`}</Label>
+        <table className="w-full border-collapse text-[9.5pt]">
+          <thead><tr><th className={`${th} w-[43%]`}>Product Parameter</th><th className={`${th} w-[14%]`}>Unit</th><th className={th}>{p.model || "Value"}</th></tr></thead>
+          <tbody>{p.data.map((r, i) => <tr key={i} className={rowFill(i)}><td className={`${td} font-bold`}>{r.param}</td><td className={td}>{r.unit}</td><td className={`${td} font-bold`}>{r.value}</td></tr>)}</tbody>
         </table>
       </Page>
 
       <Page>
-        <Label>Chiller Accessories</Label>
-        <p className="mb-[6mm] text-[9.5pt] leading-relaxed">{p.accessories}</p>
-        <Label>Safety &amp; Protection</Label>
-        <ol className="ml-[6mm] list-decimal text-[9.5pt]">{lines(p.safety).map((l, i) => <li key={i}>{l}</li>)}</ol>
+        <Label upper>Chiller Accessories</Label>
+        <p className="mb-[8mm] text-justify text-[10.5pt] leading-relaxed">{p.accessories}</p>
+        <Label upper>Safety &amp; Protection</Label>
+        <ol className="ml-[8mm] list-decimal text-[10.5pt] leading-relaxed">{lines(p.safety).map((l, i) => <li key={i}>{l}</li>)}</ol>
       </Page>
 
       <Page>
         <Label>Commercial Terms &amp; Conditions</Label>
-        <table className="w-full border-collapse text-[9pt]">
-          <thead><tr><th className={`${th} w-[42%]`}>Product</th><th className={th}>In Rs.</th></tr></thead>
+        <table className="w-full border-collapse text-[9.5pt]">
+          <thead><tr><th className={`${th} w-[9%]`} /><th className={`${th} w-[45%]`}>Product</th><th className={th}>IN RS.</th></tr></thead>
           <tbody>
-            <tr><td className={`${td} font-bold`}>A)&nbsp; Best price of {p.capacity} {p.product}{p.model ? ` (model ${p.model})` : ""}</td><td className={`${td} font-bold`}>{p.price ? `Rs. ${p.price} /- per unit` : "Rs. ______ /- per unit"}</td></tr>
-            {p.terms.map((t, i) => (
-              <tr key={i}><td className={`${td} bg-[#dce6f5]`}>{t.label}</td><td className={td}><b>{t.value}</b>{lines(t.note ?? "").map((l, j) => <div key={j} className="text-[8.5pt] text-[#4a5670]">{["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"][j] ?? j + 1}) {l}</div>)}</td></tr>
-            ))}
-            <tr><td className={`${td} bg-[#dce6f5] font-bold`}>Ordering details</td><td className={td}>{ordering().map((l, i) => <div key={i}>{l}</div>)}</td></tr>
-            <tr><td className={`${td} bg-[#dce6f5] font-bold`}>Contact</td><td className={td}>{p.contact.name && <div>Mr. {p.contact.name}</div>}<div>{p.contact.phone}</div><div>{p.contact.email}</div></td></tr>
+            <tr className="bg-[#dce6f1] text-[10pt] font-bold"><td className={`${td} text-center`}>A)</td><td className={td}>Best Price of {p.capacity} {p.product}{p.model ? ` (Model ${p.model})` : ""}:</td><td className={td}>{p.price ? `Rs. ${p.price} /- Per Unit` : "Rs. ______ /- Per Unit"}</td></tr>
+            {p.terms.map((t, i) => {
+              const fill = rowFill(i + 1);
+              const notes = lines(t.note ?? "");
+              return [
+                <tr key={`t${i}`} className={fill}><td className={td} /><td className={td}>{t.label}</td><td className={`${td} font-bold`}>{t.value}</td></tr>,
+                notes.length ? <tr key={`n${i}`} className={fill}><td className={`${td} font-bold`}>Note:</td><td className={`${td} text-[8.5pt]`}>{notes.map((l, j) => <div key={j}>{ROMAN[j] ?? j + 1}) {l}</div>)}</td><td className={td} /></tr> : null,
+              ];
+            })}
+            {listRows("Ordering Details", ordering())}
+            {listRows("Contact: -", contactLines)}
           </tbody>
         </table>
         <p className="mt-[5mm]">We trust you will find our offer in line with your requirement and look forward to your valued order.</p>
