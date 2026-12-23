@@ -42,11 +42,12 @@ export function DocFooter() {
 export const longDate = (d: string) => (d ? new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "");
 
 // Switch between the company's document tools (both unlisted).
-export function ToolNav({ here }: { here: "gem" | "quote" }) {
+export function ToolNav({ here }: { here: "gem" | "quote" | "proposal" }) {
   const tab = (on: boolean) => `rounded-full px-3 py-1.5 text-xs font-semibold ${on ? "bg-ink text-white" : "border border-line bg-white text-ink hover:border-ink"}`;
   return (
     <nav aria-label="Document tools" className="mb-3 flex gap-2">
       <Link href="/quotation/" className={tab(here === "quote")} aria-current={here === "quote" ? "page" : undefined}>Quotation</Link>
+      <Link href="/proposal/" className={tab(here === "proposal")} aria-current={here === "proposal" ? "page" : undefined}>Detailed quotation (Word)</Link>
       <Link href="/gem-spec/" className={tab(here === "gem")} aria-current={here === "gem" ? "page" : undefined}>GeM spec sheet</Link>
     </nav>
   );
